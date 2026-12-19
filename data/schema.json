@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WardrobeStudioGarmentV2",
+  "version": "2.0",
+  "description": "面向纯文本 LLM / 外部穿搭 API 设计的无图可读结构化衣物存储规范。所有关键物理参数（品牌、款型、衣长、版型、厚度、材质、内里、适穿温度、色彩明暗、穿搭层级）均可直接机器读取，无需再次识图。",
+  "intakeLifecycle": {
+    "pending_research": "有品牌待检索：已上传原图，等待检索品牌款型、材质厚度衣长并优先找官方白底商品图（找不到才 AI 生图）",
+    "awaiting_confirm": "检索完成待确认：已拉取规格与标准商品图，等待用户核对实际衣长、尺码、内里/材质等参数",
+    "confirmed": "已正式入库：可通过品牌确认或无品牌/线下自购手填参数直接入库，完整结构化档案已就绪，可直接供穿搭推荐与外部 API 消费"
+  },
+  "enums": {
+    "owner": ["female", "male"],
+    "category": ["上衣", "下装", "外套", "鞋子"],
+    "intakeMode": ["brand_research", "manual_direct"],
+    "imageSource": ["official_product", "ai_flatlay", "needs_ai_flatlay", "original_accepted", "original_pending"],
+    "layerRole": ["贴身内搭", "中层上衣", "外层外套", "下装", "鞋履"],
+    "colorTone": ["深暗中性", "浅亮中性", "低饱和彩色", "高饱和亮色"],
+    "thickness": ["轻薄", "适中", "偏厚", "加厚保暖"],
+    "formality": ["居家运动", "日常休闲", "轻通勤", "半正式"],
+    "seasons": ["春", "夏", "秋", "冬"]
+  },
+  "fields": {
+    "id": "string - 唯一主键",
+    "schemaVersion": "string - 固定 '2.0'",
+    "owner": "enum(female|male) - 所属独立衣橱空间",
+    "name": "string - 标准可读展示名（品牌 + 核心颜色特征 + 品类）",
+    "category": "enum(上衣|下装|外套|鞋子) - 一级分类",
+    "intakeStatus": "enum(pending_research|awaiting_confirm|confirmed) - 入库工作流状态",
+    "originalImage": "string - 原始实拍图本地路径",
+    "flatlayImage": "string|null - 标准柔和纯白底商品图本地路径",
+    "specs": {
+      "brand": "string - 品牌名",
+      "modelName": "string - 款名/系列名",
+      "sku": "string - 货号/款号（如有）",
+      "subCategory": "string - 细分品类（如 三层硬壳冲锋衣 / 圆领空气层卫衣）",
+      "layerRole": "enum - 穿搭层级（决定叠穿关系与内搭轮换）",
+      "color": {
+        "primary": "string - 主色",
+        "secondary": "string - 辅色/拼色/点缀色",
+        "hex": "string - 主色近似十六进制色值",
+        "tone": "enum - 明暗冷暖分组（支撑黑外套留亮色规则）",
+        "pattern": "string - 图案特征"
+      },
+      "fitAndLength": {
+        "fit": "string - 版型（修身/标准合身/微宽松/宽松落肩/箱型等）",
+        "lengthType": "string - 衣长或裤长类型（短款/常规/盖臀上沿/中长款/九分/全长）",
+        "lengthCm": "number|null - 实测或官方衣长/裤长（cm）",
+        "sizeTag": "string - 衣服尺码标（如 M/L/XL/180）",
+        "silhouetteNotes": "string - 廓形与穿在对应身高体重上的比例特征"
+      },
+      "fabricAndWarmth": {
+        "material": "string - 材质成分（如 85%再生聚酯+15%氨纶 / 3L GORE-TEX）",
+        "texture": "string - 面料肌理（哑光梭织/挺括空气层/软壳四面弹/羽绒防风布等）",
+        "thickness": "enum(轻薄|适中|偏厚|加厚保暖)",
+        "lining": "string - 内里说明（无绒单层/毛圈/抓绒/羽绒填充/可拆卸内胆等）",
+        "weightOrFill": "string - 克重或充绒量参考",
+        "tempRangeC": "{ min: number, max: number } - 单穿适穿温度区间（°C）",
+        "layeredTempRangeC": "{ min: number, max: number }|null - 叠穿扩展温度区间（°C）",
+        "seasons": "string[] - 适用季节",
+        "windproof": "boolean - 是否防风",
+        "waterResistant": "boolean - 是否防泼水/防水"
+      },
+      "details": {
+        "collar": "string - 领型",
+        "closure": "string - 开合方式",
+        "pockets": "string - 口袋配置",
+        "highlights": "string[] - 关键视觉与功能细节"
+      },
+      "styling": {
+        "styleTags": "string[] - 风格标签",
+        "formality": "enum - 正式度",
+        "isBlackOuter": "boolean - 是否属于深黑外套（触发黑外套留亮色规则）",
+        "isBrightAccent": "boolean - 是否具备提亮视觉作用",
+        "pairingNotes": "string - 搭配建议与注意事项"
+      }
+    },
+    "research": {
+      "searchedAt": "ISO timestamp",
+      "confidence": "string - 检索置信度说明",
+      "sources": "string[] - 检索来源",
+      "verifyChecklist": "string[] - 建议用户核对确认的关键疑点"
+    },
+    "llmSummary": "string - 自动生成的纯文本紧凑档案，供外部 API 直接读取",
+    "wearCount": "number - 穿着次数（支撑内搭轮换规则）",
+    "lastWornAt": "ISO timestamp|null",
+    "verifiedByUser": "boolean - 是否已经用户确认",
+    "verifiedAt": "ISO timestamp|null"
+  },
+  "apiEndpoints": {
+    "exportContext": "GET /api/export/wardrobe-context?owner=male|female",
+    "schema": "GET /api/schema",
+    "confirmItem": "POST /api/wardrobe/:id/confirm",
+    "confirmAll": "POST /api/wardrobe/confirm-all"
+  }
+}

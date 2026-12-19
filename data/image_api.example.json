@@ -1,0 +1,11 @@
+{
+  "provider": "volcengine_ark",
+  "displayName": "火山方舟 Doubao Seedream 5.5",
+  "endpoint": "https://ark.cn-beijing.volces.com/api/v3/images/generations",
+  "apiKey": "",
+  "model": "doubao-seedream-5-5-261028",
+  "defaultSize": "2K",
+  "defaultOutputFormat": "png",
+  "watermark": false,
+  "updatedAt": null
+}

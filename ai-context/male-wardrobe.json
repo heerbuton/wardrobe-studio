@@ -1,0 +1,2489 @@
+{
+  "schemaVersion": "2.0",
+  "exportType": "wardrobe_ai_context",
+  "owner": "male",
+  "repo": "heerbuton/wardrobe-studio",
+  "branch": "main",
+  "dataHash": "1f598371cf38",
+  "lastUpdated": "2026-12-19T12:15:03.485Z",
+  "profile": {
+    "label": "男生",
+    "spaceName": "男生衣橱",
+    "gender": "男",
+    "heightCm": 183,
+    "weightJin": 143,
+    "weightKg": 71.5,
+    "bodyNotes": "183cm，143斤（71.5kg），高挑偏瘦挺拔比例",
+    "defaultModelRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/models/default-male.jpg",
+    "defaultBackgroundRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/backgrounds/default-glass-door.jpg"
+  },
+  "stats": {
+    "total": 29,
+    "confirmed": 29,
+    "awaitingConfirm": 0,
+    "byCategory": {
+      "外套": 7,
+      "上衣": 9,
+      "下装": 6,
+      "鞋子": 7
+    }
+  },
+  "rules": [
+    {
+      "id": "rule_m_01",
+      "title": "按温度直接配好一整套",
+      "content": "问「今天 X 度穿什么」时，直接从衣柜挑好一整套搭配，不要让我自己选。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_m_02",
+      "title": "内搭轮换穿着",
+      "content": "内搭轮换着用，不要每套都用同一件白打底。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_m_03",
+      "title": "黑外套内不叠双灰，留一处亮色",
+      "content": "黑外套里面不要叠两层灰，要留一处亮色。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_m_04",
+      "title": "每件衣物严格核对平铺图",
+      "content": "每件衣服的颜色版型拿它的平铺图对，不要凭印象画。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_m_05",
+      "title": "缺件透明记录，绝不虚构拥有",
+      "content": "缺的配饰（帽子、围巾、鞋、包）可以直接配进效果图里，但要明确告诉我缺什么、记进缺口清单，绝不把我没有的衣服说成我有的。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_m_06",
+      "title": "每次纠正自动提炼为新规则",
+      "content": "我纠正你的每一次，都提炼成一条规则记住，以后自动遵守。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_m_07",
+      "title": "标准商品图优先找官图，找不到再生图",
+      "content": "录入衣服转标准白底商品图时，必须先按品牌/款号联网检索是否有官方标准白底商品图；只有实在找不到合适官方商品图时，才调用 AI 生图生成白底平铺图。",
+      "source": "纠偏沉淀"
+    },
+    {
+      "id": "rule_m_08",
+      "title": "入库核对必查肉眼真色与背面图案",
+      "content": "室内灯光或彩色床单容易让浅色衣物产生色偏，且单张正面照看不到后背大印花；检索和核对时必须主动提醒确认衣物肉眼真实颜色及背面图案细节。",
+      "source": "纠偏沉淀"
+    },
+    {
+      "id": "rule_m_09",
+      "title": "统一使用外接豆包 Seedream API 生图",
+      "content": "衣橱项目所有需要 AI 生图的环节（找不到官图时的白底平铺图兜底、麻布单品拼图、模特上身效果图）统一调用用户外接的火山方舟 Doubao Seedream API（模型 doubao-seedream-5-5-261028），默认关闭水印（watermark: false）。",
+      "source": "用户指定"
+    }
+  ],
+  "gaps": [],
+  "outfits": [],
+  "inspirations": [],
+  "items": [
+    {
+      "id": "item_mxu0s6bc_59c05e",
+      "owner": "male",
+      "name": "北面 1990 Mountain Jacket GTX 复古白拼黑冲锋衣（NF0A3JPA-11P）",
+      "category": "外套",
+      "color": "复古白/浅灰白（Vintage White / Tin Grey）",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_02_tnf_1990_nf0a3jpa11p.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_02_tnf_1990_nf0a3jpa11p.jpg",
+      "productImageUrl": "https://assets.thenorthface.com/images/t_img/c_fill,ar_4:5,f_auto,h_1500,e_sharpen:60,w_1200/NF0A3JPA11P-HERO/mens-1990-mountain-jacket-gtx.png",
+      "llmSummary": "[外套/外层外套] The North Face 北面 Men's 1990 Mountain Jacket GTX（复古白拼黑，支持 Zip-in 配黑内胆）；颜色:复古白/浅灰白（Vintage White / Tin Grey）拼肩部纯黑拼接、黑色袖口、黑色可拆卸内胆(浅亮中性)；版型衣长:复古微宽松版型（Relaxed Fit）/常规盖臀上沿/约75cm；材质厚度:偏厚、外壳 DryVent™ 2L 100%再生锦纶（DWR防泼水）+ 黑色保暖内胆、可拆卸黑色保暖内胆（待确认：抓绒/棉服/羽绒内胆）；温区:单穿2-12°C，叠穿10-20°C，防风/防泼水；搭配:气温跨度最大的全能主力外套：10-20°C拆内胆单穿外壳，0-12°C合体穿直接扛湿冷；内搭纯色圆领（FILA米白或安德玛白半拉链）不与帽子打架。。",
+      "specs": {
+        "brand": "The North Face 北面",
+        "modelName": "Men's 1990 Mountain Jacket GTX（复古白拼黑，支持 Zip-in 配黑内胆）",
+        "sku": "NF0A3JPA-11P",
+        "subCategory": "三合一冲锋衣",
+        "layerRole": "外层外套",
+        "color": {
+          "primary": "复古白/浅灰白（Vintage White / Tin Grey）",
+          "secondary": "肩部纯黑拼接、黑色袖口、黑色可拆卸内胆",
+          "hex": "#E3E4E2",
+          "tone": "浅亮中性",
+          "pattern": "北面经典黑肩灰身大色块拼接"
+        },
+        "fitAndLength": {
+          "fit": "复古微宽松版型（Relaxed Fit）",
+          "lengthType": "常规盖臀上沿",
+          "lengthCm": 75,
+          "sizeTag": "",
+          "silhouetteNotes": "经典北面黑肩灰身复古廓形，下摆宽敞防风，可一衣三穿（单外壳 / 单黑内胆 / 组合穿）"
+        },
+        "fabricAndWarmth": {
+          "material": "外壳 DryVent™ 2L 100%再生锦纶（DWR防泼水）+ 黑色保暖内胆",
+          "texture": "哑光耐磨硬壳尼龙 + 保暖内胆",
+          "thickness": "偏厚",
+          "lining": "可拆卸黑色保暖内胆（待确认：抓绒/棉服/羽绒内胆）",
+          "weightOrFill": "DryVent 2L 外壳约128g/m² + 内胆",
+          "tempRangeC": {
+            "min": 2,
+            "max": 12
+          },
+          "layeredTempRangeC": {
+            "min": 10,
+            "max": 20
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": true,
+          "waterResistant": true
+        },
+        "details": {
+          "collar": "双抽绳防风连帽+高领",
+          "closure": "金属按扣防风片 + 内拉链双重开合",
+          "pockets": "双侧经典大斜插拉链口袋",
+          "highlights": [
+            "左胸白色北面刺绣标",
+            "标志性黑色肩部拼接",
+            "门襟五颗金属按扣",
+            "实拍可见内配黑色内胆可三合一穿着"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "复古山系户外",
+            "经典街头",
+            "城市通勤"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "气温跨度最大的全能主力外套：10-20°C拆内胆单穿外壳，0-12°C合体穿直接扛湿冷；内搭纯色圆领（FILA米白或安德玛白半拉链）不与帽子打架。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6ec_8313e2",
+      "owner": "male",
+      "name": "PUMA 白色灰拼肩佩斯利内衬连帽羽绒服",
+      "category": "外套",
+      "color": "柔和纯白",
+      "season": "冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/flatlay_03_puma_puffer.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/flatlay_03_puma_puffer.jpg",
+      "productImageUrl": null,
+      "llmSummary": "[外套/外层外套] PUMA 彪马 灰白拼肩佩斯利腰果花内衬连帽羽绒服；颜色:柔和纯白拼浅灰肩部拼接、灰白佩斯利腰果花帽里与内衬(浅亮中性)；版型衣长:宽松保暖面包服版型/常规盖臀上沿/约74cm；材质厚度:加厚保暖、聚酯纤维防风防泼水外层 + 羽绒填充（PUMA常规款多为70%-80%鸭绒）、厚充绒 + 佩斯利印花局部内衬；温区:单穿-5-8°C，叠穿-10-5°C，防风/防泼水；搭配:整个衣柜最保暖的严冬主力外套（0°C以下首选）；白灰外层非常提气色，内搭深色（F1黑半拉链、PUMA藏青卫衣）或燕麦色都干净。。",
+      "specs": {
+        "brand": "PUMA 彪马",
+        "modelName": "灰白拼肩佩斯利腰果花内衬连帽羽绒服",
+        "sku": "",
+        "subCategory": "连帽保暖羽绒服",
+        "layerRole": "外层外套",
+        "color": {
+          "primary": "柔和纯白",
+          "secondary": "浅灰肩部拼接、灰白佩斯利腰果花帽里与内衬",
+          "hex": "#F5F5F3",
+          "tone": "浅亮中性",
+          "pattern": "纯白主体+浅灰拼肩+内里暗纹腰果花"
+        },
+        "fitAndLength": {
+          "fit": "宽松保暖面包服版型",
+          "lengthType": "常规盖臀上沿",
+          "lengthCm": 74,
+          "sizeTag": "",
+          "silhouetteNotes": "宽大蓬松绗缝、包臀上沿防灌风，183/143斤穿分量足且白灰配色清爽不沉闷"
+        },
+        "fabricAndWarmth": {
+          "material": "聚酯纤维防风防泼水外层 + 羽绒填充（PUMA常规款多为70%-80%鸭绒）",
+          "texture": "哑光柔和防风羽绒布",
+          "thickness": "加厚保暖",
+          "lining": "厚充绒 + 佩斯利印花局部内衬",
+          "weightOrFill": "高保暖充绒量（待核对水洗标具体克数）",
+          "tempRangeC": {
+            "min": -5,
+            "max": 8
+          },
+          "layeredTempRangeC": {
+            "min": -10,
+            "max": 5
+          },
+          "seasons": [
+            "冬"
+          ],
+          "windproof": true,
+          "waterResistant": true
+        },
+        "details": {
+          "collar": "大防风连帽（帽内灰白佩斯利印花）",
+          "closure": "拉链 + 暗门襟按扣双重防风",
+          "pockets": "双侧暖手插袋 + 左上袖银色拉链小袋",
+          "highlights": [
+            "浅灰防脏拼肩设计",
+            "左胸浅灰拼块白色PUMA标",
+            "左袖拉链功能袋",
+            "佩斯利腰果花内里细节"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "冬季潮酷保暖",
+            "清爽浅色羽绒",
+            "街头运动"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "整个衣柜最保暖的严冬主力外套（0°C以下首选）；白灰外层非常提气色，内搭深色（F1黑半拉链、PUMA藏青卫衣）或燕麦色都干净。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6gs_572c07",
+      "owner": "male",
+      "name": "Nike Club PrimaLoft® 黑色立领保暖马甲（FB7373-010）",
+      "category": "外套",
+      "color": "哑光炭黑",
+      "season": "秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_04_nike_club_fb7373_010.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_04_nike_club_fb7373_010.jpg",
+      "productImageUrl": "https://i.sportisimo.com/products/images/2534/2534833/full/nike-club-puffer_5.jpg",
+      "llmSummary": "[外套/外层外套] Nike 耐克 Nike Sportswear Club PrimaLoft® Water-Repellent Puffer Vest（男款立领保暖马甲）；颜色:哑光炭黑拼左胸白色刺绣NIKE Futura标(深暗中性)；版型衣长:宽松叠穿版型（Loose Fit）/利落短常规款/约69cm；材质厚度:偏厚、100% 聚酯纤维防泼水格纹面料 + PrimaLoft® Thermoplume 仿羽绒保暖填充、羽绒/保暖棉四格充绒填充；温区:单穿6-15°C，叠穿2-12°C，防风/防泼水；搭配:属于黑色外套——遵守黑外套留亮色规则！非常适合外叠 adidas 燕麦连帽卫衣、FILA 奶油米白圆领或安德玛纯白半拉链，切忌里面再叠两层深灰。。",
+      "specs": {
+        "brand": "Nike 耐克",
+        "modelName": "Nike Sportswear Club PrimaLoft® Water-Repellent Puffer Vest（男款立领保暖马甲）",
+        "sku": "FB7373-010",
+        "subCategory": "立领羽绒马甲",
+        "layerRole": "外层外套",
+        "color": {
+          "primary": "哑光炭黑",
+          "secondary": "左胸白色刺绣NIKE Futura标",
+          "hex": "#222326",
+          "tone": "深暗中性",
+          "pattern": "纯色宽横绗缝"
+        },
+        "fitAndLength": {
+          "fit": "宽松叠穿版型（Loose Fit）",
+          "lengthType": "利落短常规款",
+          "lengthCm": 69,
+          "sizeTag": "",
+          "silhouetteNotes": "官方 L 码衣长约 67cm、XL 约 70cm，在 183cm 身高上属于显腿长的黄金腰胯长度，外叠卫衣层次极好"
+        },
+        "fabricAndWarmth": {
+          "material": "100% 聚酯纤维防泼水格纹面料 + PrimaLoft® Thermoplume 仿羽绒保暖填充",
+          "texture": "哑光防泼水细腻梭织",
+          "thickness": "偏厚",
+          "lining": "羽绒/保暖棉四格充绒填充",
+          "weightOrFill": "PrimaLoft® Thermoplume 高蓬松湿态保暖填充（4格横绗缝）",
+          "tempRangeC": {
+            "min": 6,
+            "max": 15
+          },
+          "layeredTempRangeC": {
+            "min": 2,
+            "max": 12
+          },
+          "seasons": [
+            "秋",
+            "冬"
+          ],
+          "windproof": true,
+          "waterResistant": true
+        },
+        "details": {
+          "collar": "充绒立体高立领",
+          "closure": "全长拉链",
+          "pockets": "双侧竖向拉链安全插袋",
+          "highlights": [
+            "四格宽绗缝面包感",
+            "左胸白色刺绣NIKE标",
+            "下摆抽绳防风调节"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "美式休闲",
+            "运动叠穿",
+            "Clean Fit"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": true,
+          "isBrightAccent": false,
+          "pairingNotes": "属于黑色外套——遵守黑外套留亮色规则！非常适合外叠 adidas 燕麦连帽卫衣、FILA 奶油米白圆领或安德玛纯白半拉链，切忌里面再叠两层深灰。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6j5_fd6f0d",
+      "owner": "male",
+      "name": "adidas 浅丁香紫拼黑连帽防风外套",
+      "category": "外套",
+      "color": "浅丁香灰紫",
+      "season": "春/秋",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/flatlay_05_adidas_windbreaker.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/flatlay_05_adidas_windbreaker.jpg",
+      "productImageUrl": null,
+      "llmSummary": "[外套/外层外套] adidas 阿迪达斯 浅丁香紫拼黑连帽梭织防风运动外套；颜色:浅丁香灰紫拼下半身与袖下段纯黑、深灰adidas袖标(低饱和彩色)；版型衣长:宽松运动版型（Loose Fit）/常规款/约72cm；材质厚度:轻薄、100%再生聚酯纤维/尼龙 平织防风梭织面料、待确认：单层或透气薄网眼内衬；温区:单穿13-22°C，叠穿8-16°C，防风/防泼水；搭配:浅丁香紫自带温和彩色点缀，内搭纯白打底或浅米白圆领、下装搭黑色或深灰长裤最干净协调。。",
+      "specs": {
+        "brand": "adidas 阿迪达斯",
+        "modelName": "浅丁香紫拼黑连帽梭织防风运动外套",
+        "sku": "",
+        "subCategory": "拼色连帽防风夹克",
+        "layerRole": "外层外套",
+        "color": {
+          "primary": "浅丁香灰紫",
+          "secondary": "下半身与袖下段纯黑、深灰adidas袖标",
+          "hex": "#E3DCF0",
+          "tone": "低饱和彩色",
+          "pattern": "上下大色块紫黑撞色"
+        },
+        "fitAndLength": {
+          "fit": "宽松运动版型（Loose Fit）",
+          "lengthType": "常规款",
+          "lengthCm": 72,
+          "sizeTag": "",
+          "silhouetteNotes": "上半身浅紫提亮气色、下半身纯黑利落显瘦，宽松袖笼方便内搭连帽或圆领卫衣"
+        },
+        "fabricAndWarmth": {
+          "material": "100%再生聚酯纤维/尼龙 平织防风梭织面料",
+          "texture": "哑光轻薄平织防风布",
+          "thickness": "轻薄",
+          "lining": "待确认：单层或透气薄网眼内衬",
+          "weightOrFill": "轻量化防风外壳",
+          "tempRangeC": {
+            "min": 13,
+            "max": 22
+          },
+          "layeredTempRangeC": {
+            "min": 8,
+            "max": 16
+          },
+          "seasons": [
+            "春",
+            "秋"
+          ],
+          "windproof": true,
+          "waterResistant": true
+        },
+        "details": {
+          "collar": "连帽立领",
+          "closure": "全长黑色拉链",
+          "pockets": "双侧斜插口袋",
+          "highlights": [
+            "上半身浅丁香紫提亮",
+            "下半身纯黑抗脏显比例",
+            "袖身深灰adidas徽标",
+            "松紧袖口"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "都市运动",
+            "清新撞色",
+            "机能休闲"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "浅丁香紫自带温和彩色点缀，内搭纯白打底或浅米白圆领、下装搭黑色或深灰长裤最干净协调。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6l0_7af06c",
+      "owner": "male",
+      "name": "乐卡克 白色法式红蓝拼色半拉链套头风衣",
+      "category": "外套",
+      "color": "纯净米白",
+      "season": "春/秋",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/flatlay_06_lecoq_anorak.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/flatlay_06_lecoq_anorak.jpg",
+      "productImageUrl": null,
+      "llmSummary": "[外套/外层外套] Le Coq Sportif 法国乐卡克 法式红蓝三色拼接半拉链连帽套头风衣（Anorak）；颜色:纯净米白拼右肩正红+宝蓝条纹、左袖正红草书Logo(高饱和亮色)；版型衣长:宽松复古运动版型（Relaxed）/前短后长圆弧下摆/约73cm；材质厚度:轻薄、100%聚酯纤维高密防风运动梭织布、待确认：单层光滑背衬或薄网眼内里；温区:单穿12-21°C，叠穿8-16°C，防风/防泼水；搭配:全身自带白+红+蓝视觉焦点，下装保持深蓝牛仔、纯黑直筒裤或深灰运动裤即可，鞋履用白鞋或蓝/黑呼应。。",
+      "specs": {
+        "brand": "Le Coq Sportif 法国乐卡克",
+        "modelName": "法式红蓝三色拼接半拉链连帽套头风衣（Anorak）",
+        "sku": "",
+        "subCategory": "半拉链套头风衣",
+        "layerRole": "外层外套",
+        "color": {
+          "primary": "纯净米白",
+          "secondary": "右肩正红+宝蓝条纹、左袖正红草书Logo",
+          "hex": "#F7F6F2",
+          "tone": "高饱和亮色",
+          "pattern": "法式红蓝斜条纹+左袖大草书字母"
+        },
+        "fitAndLength": {
+          "fit": "宽松复古运动版型（Relaxed）",
+          "lengthType": "前短后长圆弧下摆",
+          "lengthCm": 73,
+          "sizeTag": "",
+          "silhouetteNotes": "插肩宽松袖+前短后长弧形下摆（前约70cm后约75cm），清爽亮眼，适合春秋单穿或内搭薄卫衣/T恤"
+        },
+        "fabricAndWarmth": {
+          "material": "100%聚酯纤维高密防风运动梭织布",
+          "texture": "哑光轻脆防风梭织",
+          "thickness": "轻薄",
+          "lining": "待确认：单层光滑背衬或薄网眼内里",
+          "weightOrFill": "轻量化防风单层",
+          "tempRangeC": {
+            "min": 12,
+            "max": 21
+          },
+          "layeredTempRangeC": {
+            "min": 8,
+            "max": 16
+          },
+          "seasons": [
+            "春",
+            "秋"
+          ],
+          "windproof": true,
+          "waterResistant": true
+        },
+        "details": {
+          "collar": "抽绳连帽+半拉链高立领",
+          "closure": "正面1/2白色拉链套头",
+          "pockets": "正面双侧竖拉链袋鼠兜（带白色圆环拉头）",
+          "highlights": [
+            "右肩红蓝法式三色条纹+三角公鸡标",
+            "左袖醒目红色草书Le Coq Sportif",
+            "松紧罗纹袖口",
+            "前短后长圆弧下摆"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "法式复古运动",
+            "网球休闲",
+            "亮眼青春"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "全身自带白+红+蓝视觉焦点，下装保持深蓝牛仔、纯黑直筒裤或深灰运动裤即可，鞋履用白鞋或蓝/黑呼应。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6mz_510325",
+      "owner": "male",
+      "name": "凯乐石 M8 玄青黑立领防风软壳外套（KG2539111）",
+      "category": "外套",
+      "color": "玄青黑",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_07_kailas_m8_kg2539111.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_07_kailas_m8_kg2539111.jpg",
+      "productImageUrl": "https://kailasgear.com/cdn/shop/files/GJGW-KG2539111_-3.webp",
+      "llmSummary": "[外套/外层外套] KAILAS 凯乐石 M8 经典立领防风弹力软壳外套（玄青黑）；颜色:玄青黑拼左胸银灰KAILAS太阳标(深暗中性)；版型衣长:立体修身微合身（Athletic Regular）/干练常规款/约71cm；材质厚度:适中、锦纶 + 涤纶 + 氨纶 四面弹 WindWeave™ 防风软壳 + DWR防泼水、待确认：单层无绒 M8 或微绒 M8 IC；温区:单穿11-19°C，叠穿0-14°C，防风/防泼水；搭配:属于黑色外套——严格遵守规则：内搭绝不叠两层灰，必须配一处亮色或浅亮色（如 FILA 奶油米白圆领、adidas 燕麦卫衣、安德玛纯白半拉链，或亮色围巾/鞋）。。",
+      "specs": {
+        "brand": "KAILAS 凯乐石",
+        "modelName": "M8 经典立领防风弹力软壳外套（玄青黑）",
+        "sku": "KG2539111",
+        "subCategory": "立领户外软壳外套",
+        "layerRole": "外层外套",
+        "color": {
+          "primary": "玄青黑",
+          "secondary": "左胸银灰KAILAS太阳标",
+          "hex": "#1E2023",
+          "tone": "深暗中性",
+          "pattern": "纯色极简微标"
+        },
+        "fitAndLength": {
+          "fit": "立体修身微合身（Athletic Regular）",
+          "lengthType": "干练常规款",
+          "lengthCm": 71,
+          "sizeTag": "",
+          "silhouetteNotes": "3D立体弯袖+无帽高立领，183/143斤穿肩背非常精神利落；冬天还可塞进始祖鸟硬壳里做防风保暖中层"
+        },
+        "fabricAndWarmth": {
+          "material": "锦纶 + 涤纶 + 氨纶 四面弹 WindWeave™ 防风软壳 + DWR防泼水",
+          "texture": "哑光细腻微弹软壳布",
+          "thickness": "适中",
+          "lining": "待确认：单层无绒 M8 或微绒 M8 IC",
+          "weightOrFill": "约410-490g 轻量软壳",
+          "tempRangeC": {
+            "min": 11,
+            "max": 19
+          },
+          "layeredTempRangeC": {
+            "min": 0,
+            "max": 14
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": true,
+          "waterResistant": true
+        },
+        "details": {
+          "collar": "结构化高立领",
+          "closure": "全长拉链",
+          "pockets": "双侧长竖向拉链插袋",
+          "highlights": [
+            "左胸银灰KAILAS太阳标",
+            "四面高弹力",
+            "下摆防风调节抽绳",
+            "DWR防泼水"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "轻户外机能",
+            "利落通勤",
+            "极简"
+          ],
+          "formality": "轻通勤",
+          "isBlackOuter": true,
+          "isBrightAccent": false,
+          "pairingNotes": "属于黑色外套——严格遵守规则：内搭绝不叠两层灰，必须配一处亮色或浅亮色（如 FILA 奶油米白圆领、adidas 燕麦卫衣、安德玛纯白半拉链，或亮色围巾/鞋）。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6ow_9c5d56",
+      "owner": "male",
+      "name": "始祖鸟 Beta LT Jacket 以太冰蓝硬壳冲锋衣（Ether / 26844）",
+      "category": "外套",
+      "color": "以太冰蓝/冰川浅灰蓝（Ether）",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_08_arcteryx_beta_lt_ether.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_08_arcteryx_beta_lt_ether.jpg",
+      "productImageUrl": "https://www.workingclassheroes.co.uk/images/products/archive/B/Be/BetaLtJktEther.jpg",
+      "llmSummary": "[外套/外层外套] Arc'teryx 始祖鸟 Beta LT Jacket Men's（Ether 以太冰蓝 / N40p 3L GORE-TEX）；颜色:以太冰蓝/冰川浅灰蓝（Ether）拼橄榄灰防水拉链+黑标+黑魔术贴袖口(浅亮中性)；版型衣长:立体合身微宽松（Regular Articulated）/常规盖臀上沿/约76cm；材质厚度:轻薄、3L GORE-TEX ePE 防水透气膜 + 耐磨尼龙表布 + C-KNIT 亲肤内衬、单层无绒（GORE C-KNIT 柔软背衬）；温区:单穿12-22°C，叠穿0-14°C，防风/防泼水；搭配:质感最突出的浅色机能外壳，雨风天或叠穿全黑中层（如凯乐石黑软壳、F1黑半拉链）时明暗对比极高级；浅色需避开容易染色的深色背包带。。",
+      "specs": {
+        "brand": "Arc'teryx 始祖鸟",
+        "modelName": "Beta LT Jacket Men's（Ether 以太冰蓝 / N40p 3L GORE-TEX）",
+        "sku": "26844",
+        "subCategory": "三层硬壳冲锋衣",
+        "layerRole": "外层外套",
+        "color": {
+          "primary": "以太冰蓝/冰川浅灰蓝（Ether）",
+          "secondary": "橄榄灰防水拉链+黑标+黑魔术贴袖口",
+          "hex": "#E6EAEB",
+          "tone": "浅亮中性",
+          "pattern": "纯色极简微标"
+        },
+        "fitAndLength": {
+          "fit": "立体合身微宽松（Regular Articulated）",
+          "lengthType": "常规盖臀上沿",
+          "lengthCm": 76,
+          "sizeTag": "",
+          "silhouetteNotes": "官方 M 后中长约 75cm、L 约 77cm，立体弯袖+微前短后长，183/143斤穿非常利落挺括，预留中层叠穿空间"
+        },
+        "fabricAndWarmth": {
+          "material": "3L GORE-TEX ePE 防水透气膜 + 耐磨尼龙表布 + C-KNIT 亲肤内衬",
+          "texture": "哑光挺括科技硬壳",
+          "thickness": "轻薄",
+          "lining": "单层无绒（GORE C-KNIT 柔软背衬）",
+          "weightOrFill": "轻量化3L硬壳（约340-395g，无保暖填充）",
+          "tempRangeC": {
+            "min": 12,
+            "max": 22
+          },
+          "layeredTempRangeC": {
+            "min": 0,
+            "max": 14
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": true,
+          "waterResistant": true
+        },
+        "details": {
+          "collar": "高立领可调风暴帽（StormHood™）",
+          "closure": "全长 WaterTight™ 防水压胶拉链",
+          "pockets": "双侧斜向防水拉链插袋",
+          "highlights": [
+            "左胸黑色始祖鸟化石刺绣",
+            "左袖白色GORE-TEX字样",
+            "腋下双向透气拉链",
+            "浅橄榄灰防水压胶拉链",
+            "黑色魔术贴袖口"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "Gorpcore",
+            "高端户外机能",
+            "极简通勤"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "质感最突出的浅色机能外壳，雨风天或叠穿全黑中层（如凯乐石黑软壳、F1黑半拉链）时明暗对比极高级；浅色需避开容易染色的深色背包带。"
+        }
+      }
+    },
+    {
+      "id": "item_male_top13_vdon_wht",
+      "owner": "male",
+      "name": "VEIDOORN 维动 白色圆领长袖速干打底衫（VDON-SP）",
+      "category": "上衣",
+      "color": "纯白",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/seedream_male_1797671681813_6f074b.png",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/seedream_male_1797671681813_6f074b.png",
+      "productImageUrl": null,
+      "llmSummary": "[上衣/贴身内搭] VEIDOORN 维动 VDON-SP 运动速干圆领长袖打底衫（白色）；颜色:纯白拼右肩微细浅灰 VDON-SP 字标(浅亮中性)；版型衣长:修身微松运动版型/常规款/约72cm/XL (180/96A)码；材质厚度:轻薄、聚酯纤维+氨纶高弹速干针织（待核对水洗标精确比例）、无内里单层速干；温区:单穿16-26°C，叠穿2-16°C；搭配:清爽轻薄的纯白提亮内搭，非常适合配凯乐石黑软壳、Nike 黑羽绒马甲、adidas F1 黑色上衣或 PUMA 黑拼白卫衣露白边；遵守内搭轮换规则，与安德玛白半拉链、攀山鼠米沙长袖交替穿。。",
+      "specs": {
+        "brand": "VEIDOORN 维动",
+        "modelName": "VDON-SP 运动速干圆领长袖打底衫（白色）",
+        "sku": "VDON-SP",
+        "subCategory": "速干圆领长袖打底衫",
+        "layerRole": "贴身内搭",
+        "color": {
+          "primary": "纯白",
+          "secondary": "右肩微细浅灰 VDON-SP 字标",
+          "hex": "#FAFAFA",
+          "tone": "浅亮中性",
+          "pattern": "纯色极简"
+        },
+        "fitAndLength": {
+          "fit": "修身微松运动版型",
+          "lengthType": "常规款",
+          "lengthCm": 72,
+          "sizeTag": "XL (180/96A)",
+          "silhouetteNotes": "正肩剪裁+平缝直袖口，无厚重罗纹束口，XL (180/96A) 对 183/143斤贴身利落不臃肿，做叠穿白打底很清爽"
+        },
+        "fabricAndWarmth": {
+          "material": "聚酯纤维+氨纶高弹速干针织（待核对水洗标精确比例）",
+          "texture": "轻盈顺滑微弹哑光速干面料",
+          "thickness": "轻薄",
+          "lining": "无内里单层速干",
+          "weightOrFill": "轻薄四季运动打底克重",
+          "tempRangeC": {
+            "min": 16,
+            "max": 26
+          },
+          "layeredTempRangeC": {
+            "min": 2,
+            "max": 16
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "窄边圆领（无感烫印领标，不扎脖）",
+          "closure": "套头",
+          "pockets": "无",
+          "highlights": [
+            "领内清晰尺码标 XL 180/96A",
+            "右肩微细浅灰 VDON-SP 字母印花",
+            "轻薄顺滑吸湿速干高弹针织",
+            "纯白提亮打底，可与安德玛白半拉链、攀山鼠米沙长袖轮换"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "运动机能",
+            "极简打底",
+            "Clean Fit"
+          ],
+          "formality": "居家运动",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "清爽轻薄的纯白提亮内搭，非常适合配凯乐石黑软壳、Nike 黑羽绒马甲、adidas F1 黑色上衣或 PUMA 黑拼白卫衣露白边；遵守内搭轮换规则，与安德玛白半拉链、攀山鼠米沙长袖交替穿。"
+        }
+      }
+    },
+    {
+      "id": "item_male_top14_vdon_blk",
+      "owner": "male",
+      "name": "VEIDOORN 维动 黑色圆领长袖速干打底衫（VDON-SP）",
+      "category": "上衣",
+      "color": "纯黑",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/seedream_male_1797671590611_3aec8e.png",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/seedream_male_1797671590611_3aec8e.png",
+      "productImageUrl": null,
+      "llmSummary": "[上衣/贴身内搭] VEIDOORN 维动 VDON-SP 运动速干圆领长袖打底衫（黑色）；颜色:纯黑拼右肩微细白色 VDON-SP 字标(深暗中性)；版型衣长:修身微松运动版型/常规款/约72cm/XL (180/96A)码；材质厚度:轻薄、聚酯纤维+氨纶高弹速干针织（待核对水洗标精确比例）、无内里单层速干；温区:单穿16-26°C，叠穿2-16°C；搭配:极百搭的纯黑轻薄内搭，适合配浅色外套（始祖鸟冰川灰白、北面浅灰拼黑、PUMA 白色羽绒服、乐卡克白风衣、adidas 淡紫拼黑）；注意配黑外套时不要只穿全黑无亮色，可加浅色配件或中间层。。",
+      "specs": {
+        "brand": "VEIDOORN 维动",
+        "modelName": "VDON-SP 运动速干圆领长袖打底衫（黑色）",
+        "sku": "VDON-SP",
+        "subCategory": "速干圆领长袖打底衫",
+        "layerRole": "贴身内搭",
+        "color": {
+          "primary": "纯黑",
+          "secondary": "右肩微细白色 VDON-SP 字标",
+          "hex": "#1E1F22",
+          "tone": "深暗中性",
+          "pattern": "纯色极简"
+        },
+        "fitAndLength": {
+          "fit": "修身微松运动版型",
+          "lengthType": "常规款",
+          "lengthCm": 72,
+          "sizeTag": "XL (180/96A)",
+          "silhouetteNotes": "正肩剪裁+平缝直袖口，无厚重罗纹束口，XL (180/96A) 对 183/143斤贴身利落不臃肿，做叠穿打底非常顺滑"
+        },
+        "fabricAndWarmth": {
+          "material": "聚酯纤维+氨纶高弹速干针织（待核对水洗标精确比例）",
+          "texture": "轻盈顺滑微弹哑光速干面料",
+          "thickness": "轻薄",
+          "lining": "无内里单层速干",
+          "weightOrFill": "轻薄四季运动打底克重",
+          "tempRangeC": {
+            "min": 16,
+            "max": 26
+          },
+          "layeredTempRangeC": {
+            "min": 2,
+            "max": 16
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "窄边圆领（无感烫印领标，不扎脖）",
+          "closure": "套头",
+          "pockets": "无",
+          "highlights": [
+            "领内清晰尺码标 XL 180/96A",
+            "右肩微细白色 VDON-SP 字母印花",
+            "轻薄顺滑吸湿速干高弹针织",
+            "平缝直袖口，适合作为运动/户外底层打底"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "运动机能",
+            "极简打底",
+            "户外叠穿"
+          ],
+          "formality": "居家运动",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "极百搭的纯黑轻薄内搭，适合配浅色外套（始祖鸟冰川灰白、北面浅灰拼黑、PUMA 白色羽绒服、乐卡克白风衣、adidas 淡紫拼黑）；注意配黑外套时不要只穿全黑无亮色，可加浅色配件或中间层。"
+        }
+      }
+    },
+    {
+      "id": "item_male_top15_klat",
+      "owner": "male",
+      "name": "攀山鼠 Klättermusen Root Logo 米沙色有机棉长袖T恤（Clay）",
+      "category": "上衣",
+      "color": "米白/燕麦沙色（Clay）",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/flatlay_15_klattermusen_root_official.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/flatlay_15_klattermusen_root_official.jpg",
+      "productImageUrl": "https://www.careofcarl.com/bilder/artiklar/zoom/32398111r_1.jpg",
+      "llmSummary": "[上衣/贴身内搭] Klättermusen 攀山鼠 Root Long Sleeve Logo T-Shirt（Clay 米沙色）；颜色:米白/燕麦沙色（Clay）拼左胸蓝三角+米白刺绣标(浅亮中性)；版型衣长:常规微松（Regular Fit）/常规略偏长/约74cm；材质厚度:适中、100% GOTS 认证有机棉（210 g/m² 单面平纹针织）、无内里单层重磅棉；温区:单穿15-24°C，叠穿4-16°C；搭配:质感极佳的暖米沙色亮面内搭，非常适合配凯乐石玄青黑软壳、Nike 黑羽绒马甲或北面黑灰冲锋衣做提亮层，也可单穿；与安德玛白半拉链、维动白速干长袖轮换使用。。",
+      "specs": {
+        "brand": "Klättermusen 攀山鼠",
+        "modelName": "Root Long Sleeve Logo T-Shirt（Clay 米沙色）",
+        "sku": "10422",
+        "subCategory": "重磅有机棉圆领长袖T恤",
+        "layerRole": "贴身内搭",
+        "color": {
+          "primary": "米白/燕麦沙色（Clay）",
+          "secondary": "左胸蓝三角+米白刺绣标",
+          "hex": "#E2D7C5",
+          "tone": "浅亮中性",
+          "pattern": "纯色极简左胸小标"
+        },
+        "fitAndLength": {
+          "fit": "常规微松（Regular Fit）",
+          "lengthType": "常规略偏长",
+          "lengthCm": 74,
+          "sizeTag": "",
+          "silhouetteNotes": "北欧户外人体工学剪裁，右肩无压缝斜插肩结构（防背包磨肩），罗纹领口与罗纹收口袖口；官方 M 码后中衣长 74cm，适合 183/143斤单穿或作中间打底"
+        },
+        "fabricAndWarmth": {
+          "material": "100% GOTS 认证有机棉（210 g/m² 单面平纹针织）",
+          "texture": "干爽微挺哑光重磅纯棉",
+          "thickness": "适中",
+          "lining": "无内里单层重磅棉",
+          "weightOrFill": "面料克重 210 g/m²（M码成衣约 298g）",
+          "tempRangeC": {
+            "min": 15,
+            "max": 24
+          },
+          "layeredTempRangeC": {
+            "min": 4,
+            "max": 16
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "罗纹圆领（领内深蓝攀山鼠竖织带+小挂环）",
+          "closure": "套头",
+          "pockets": "无",
+          "highlights": [
+            "100% GOTS 认证有机棉 210g/m²",
+            "左胸蓝三角 + Klättermusen 刺绣",
+            "无压缝非对称斜肩拼接（防背包摩擦）",
+            "罗纹收口袖口 + 双针加固下摆",
+            "货号 10422（Care of Carl 编号 32398111）"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "山系户外",
+            "Clean Fit",
+            "北欧极简"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "质感极佳的暖米沙色亮面内搭，非常适合配凯乐石玄青黑软壳、Nike 黑羽绒马甲或北面黑灰冲锋衣做提亮层，也可单穿；与安德玛白半拉链、维动白速干长袖轮换使用。"
+        }
+      }
+    },
+    {
+      "id": "item_male_top16_decathlon_mh100",
+      "owner": "male",
+      "name": "迪卡侬 Quechua MH100 黑色全拉链立领摇粒绒上衣",
+      "category": "上衣",
+      "color": "纯黑",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/seedream_male_decathlon_mh100_1797682297482_ecb8eb.png",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/seedream_male_decathlon_mh100_1797682297482_ecb8eb.png",
+      "productImageUrl": "https://contents.mediadecathlon.com/p3069248/k$7339acf2def32f40a13b03635cb0867f/men-s-fleece-jacket-mh100-black-quechua-8606098.jpg",
+      "llmSummary": "[上衣/中层上衣] Decathlon 迪卡侬 / Quechua MH100 Full-Zip Fleece（男士登山全拉链摇粒绒，黑色）；颜色:纯黑拼同色拉链 + 下摆极小 Quechua 织标(深暗中性)；版型衣长:常规微合身户外剪裁（有弹性不紧绷）/常规盖臀上沿/约72cm/XL码；材质厚度:偏厚、100% 再生聚酯纤维双面摇粒绒（200 g/m² 透气保暖针织）、双面拉绒保暖结构（无防风膜，透气排湿）；温区:单穿10-18°C，叠穿0-12°C；搭配:冬季核心万能中层！0–10°C 时穿在始祖鸟 Beta LT 冰川蓝或北面 1990 黑白冲锋衣里面保暖又透气；10–18°C 单穿当开衫上衣时，里面配攀山鼠米沙/维动白长袖，下身搭米白纯棉裤或浅冰蓝牛仔裤能轻松打破全黑沉闷。。",
+      "specs": {
+        "brand": "Decathlon 迪卡侬 / Quechua",
+        "modelName": "MH100 Full-Zip Fleece（男士登山全拉链摇粒绒，黑色）",
+        "sku": "4163888 / 8606098 (CC:127254)",
+        "subCategory": "立领全拉链摇粒绒保暖中层",
+        "layerRole": "中层上衣",
+        "color": {
+          "primary": "纯黑",
+          "secondary": "同色拉链 + 下摆极小 Quechua 织标",
+          "hex": "#1B1C1E",
+          "tone": "深暗中性",
+          "pattern": "纯色极简胸前横分割线"
+        },
+        "fitAndLength": {
+          "fit": "常规微合身户外剪裁（有弹性不紧绷）",
+          "lengthType": "常规盖臀上沿",
+          "lengthCm": 72,
+          "sizeTag": "XL",
+          "silhouetteNotes": "迪卡侬经典山系中层版型，XL 码适合 183/143斤作保暖中间层套在始祖鸟 Beta LT / 北面 1990 GTX / 凯乐石软壳内，也可春秋直接外穿"
+        },
+        "fabricAndWarmth": {
+          "material": "100% 再生聚酯纤维双面摇粒绒（200 g/m² 透气保暖针织）",
+          "texture": "柔软蓬松哑光细密双面抓绒",
+          "thickness": "偏厚",
+          "lining": "双面拉绒保暖结构（无防风膜，透气排湿）",
+          "weightOrFill": "面料克重 200 g/m²（L码约 336g，XL约 360g）",
+          "tempRangeC": {
+            "min": 10,
+            "max": 18
+          },
+          "layeredTempRangeC": {
+            "min": 0,
+            "max": 12
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "防风保暖小立领",
+          "closure": "前中全长顺滑拉链",
+          "pockets": "两侧竖向拉链插手口袋",
+          "highlights": [
+            "标签精准识别：Item 4163888 / CC:127254 / 型号 8606098 / XL码",
+            "200 g/m² 双面摇粒绒，官方标定二层保暖舒适温区 7–10°C",
+            "高透气排汗不闷热，是硬壳冲锋衣（三明治穿法）的最佳中间保温层",
+            "带两个拉链侧袋，单穿通勤也非常实用",
+            "纯黑极简无大标，百搭度极高"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "山系户外",
+            "三明治保暖中层",
+            "实用极简",
+            "秋冬主力"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "冬季核心万能中层！0–10°C 时穿在始祖鸟 Beta LT 冰川蓝或北面 1990 黑白冲锋衣里面保暖又透气；10–18°C 单穿当开衫上衣时，里面配攀山鼠米沙/维动白长袖，下身搭米白纯棉裤或浅冰蓝牛仔裤能轻松打破全黑沉闷。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s691_bd6fca",
+      "owner": "male",
+      "name": "adidas × 梅赛德斯AMG F1 2026 工程师半拉链上衣（KT3872）",
+      "category": "上衣",
+      "color": "纯黑",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_01_adidas_f1_kt3872.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_01_adidas_f1_kt3872.jpg",
+      "productImageUrl": "https://cdn.shopify.com/s/files/1/0563/8314/3997/files/KT3872_1_APPAREL_Photography_Front_Center_View_grey.jpg?v=1766403738",
+      "llmSummary": "[上衣/中层上衣] adidas × Mercedes-AMG PETRONAS F1 Mercedes-AMG Petronas F1 Team Engineers Quarter-Zip Sweatshirt（2026 车队工程师半拉链）；颜色:纯黑拼蒂芙尼青绿Petronas标、银灰肩三条纹、白色车队赞助印花(深暗中性)；版型衣长:标准运动合身（Regular Fit）/常规款/约72cm；材质厚度:轻薄、85% 再生聚酯纤维 + 15% 氨纶（官方 2026 车队弹力功能针织）、单层平滑运动针织（无绒）；温区:单穿14-22°C，叠穿5-15°C；搭配:胸口青绿与白色标本身自带精致提亮感；外搭浅色外套（始祖鸟冰川灰、北面浅灰拼黑、PUMA白羽绒服）敞穿最显高级赛车潮流感。。",
+      "specs": {
+        "brand": "adidas × Mercedes-AMG PETRONAS F1",
+        "modelName": "Mercedes-AMG Petronas F1 Team Engineers Quarter-Zip Sweatshirt（2026 车队工程师半拉链）",
+        "sku": "KT3872",
+        "subCategory": "半拉链赛车运动长袖",
+        "layerRole": "中层上衣",
+        "color": {
+          "primary": "纯黑",
+          "secondary": "蒂芙尼青绿Petronas标、银灰肩三条纹、白色车队赞助印花",
+          "hex": "#18191B",
+          "tone": "深暗中性",
+          "pattern": "F1车队多标热转印印花"
+        },
+        "fitAndLength": {
+          "fit": "标准运动合身（Regular Fit）",
+          "lengthType": "常规款",
+          "lengthCm": 72,
+          "sizeTag": "",
+          "silhouetteNotes": "官方标准运动剪裁，微立领+罗纹下摆袖口，183/143斤单穿帅气挺括，外搭浅色始祖鸟/北面/PUMA白羽绒敞穿露出车队标极具亮点"
+        },
+        "fabricAndWarmth": {
+          "material": "85% 再生聚酯纤维 + 15% 氨纶（官方 2026 车队弹力功能针织）",
+          "texture": "顺滑微弹哑光科技运动针织",
+          "thickness": "轻薄",
+          "lining": "单层平滑运动针织（无绒）",
+          "weightOrFill": "轻量弹力训练面料",
+          "tempRangeC": {
+            "min": 14,
+            "max": 22
+          },
+          "layeredTempRangeC": {
+            "min": 5,
+            "max": 15
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "小立领1/4金属拉链",
+          "closure": "1/4半拉链套头",
+          "pockets": "无",
+          "highlights": [
+            "2025赛季全新adidas联名款",
+            "领口白色adidas标+肩部银灰三条纹",
+            "胸前Petronas青绿标/AMG/UBS/INEOS等全套车队标",
+            "右袖SAP/Einhell/Pirelli/AMD标"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "赛车机能",
+            "运动潮流",
+            "帅气叠穿"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "胸口青绿与白色标本身自带精致提亮感；外搭浅色外套（始祖鸟冰川灰、北面浅灰拼黑、PUMA白羽绒服）敞穿最显高级赛车潮流感。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6qy_38314f",
+      "owner": "male",
+      "name": "PUMA 1948 黑拼白叠字连帽卫衣",
+      "category": "上衣",
+      "color": "深藏青黑",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/flatlay_09_puma_852406_official.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/flatlay_09_puma_852406_official.jpg",
+      "productImageUrl": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:ffffff,w_1000,h_1000/global/852406/01/fnd/EEA/fmt/jpg",
+      "llmSummary": "[上衣/中层上衣] PUMA 彪马 Rebel Block 1948 叠字撞色连帽卫衣；颜色:深藏青黑拼纯白下摆袋鼠兜、纯白袖口、白色三层PUMA大字(深暗中性)；版型衣长:标准偏宽松街头版型（Regular-Relaxed）/常规款/约72cm；材质厚度:适中、约66-70%棉 + 30-34%聚酯纤维卫衣布、待确认：毛圈布或刷毛抓绒；温区:单穿12-20°C，叠穿4-14°C；搭配:自身黑白对比强烈，外搭尽量选纯色极简外套（如 Nike 黑羽绒马甲敞穿或始祖鸟浅灰硬壳），避免图案打架。。",
+      "specs": {
+        "brand": "PUMA 彪马",
+        "modelName": "Rebel Block 1948 叠字撞色连帽卫衣",
+        "sku": "852406-01",
+        "subCategory": "撞色印花连帽卫衣",
+        "layerRole": "中层上衣",
+        "color": {
+          "primary": "深藏青黑",
+          "secondary": "纯白下摆袋鼠兜、纯白袖口、白色三层PUMA大字",
+          "hex": "#1B212C",
+          "tone": "深暗中性",
+          "pattern": "黑白大色块拼接+胸前叠字印花"
+        },
+        "fitAndLength": {
+          "fit": "标准偏宽松街头版型（Regular-Relaxed）",
+          "lengthType": "常规款",
+          "lengthCm": 72,
+          "sizeTag": "",
+          "silhouetteNotes": "下摆白色拼接视觉抬高重心，胸口大字母视觉存在感强，单穿或外搭无帽马甲/敞穿黑外套更出彩"
+        },
+        "fabricAndWarmth": {
+          "material": "约66-70%棉 + 30-34%聚酯纤维卫衣布",
+          "texture": "哑光棉质卫衣布",
+          "thickness": "适中",
+          "lining": "待确认：毛圈布或刷毛抓绒",
+          "weightOrFill": "常规至中厚卫衣",
+          "tempRangeC": {
+            "min": 12,
+            "max": 20
+          },
+          "layeredTempRangeC": {
+            "min": 4,
+            "max": 14
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "抽绳连帽",
+          "closure": "套头",
+          "pockets": "正面白色袋鼠兜",
+          "highlights": [
+            "胸前三层叠印白色PUMA",
+            "右侧竖排SINCE NINETEEN FORTY EIGHT",
+            "纯白下摆与罗纹袖口拼接"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "街头运动",
+            "美式休闲",
+            "撞色"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "自身黑白对比强烈，外搭尽量选纯色极简外套（如 Nike 黑羽绒马甲敞穿或始祖鸟浅灰硬壳），避免图案打架。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6ss_fd8272",
+      "owner": "male",
+      "name": "FILA ATHLETICS 奶油米白圆领空气层卫衣",
+      "category": "上衣",
+      "color": "奶油米白",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/flatlay_10_fila_crewneck.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/flatlay_10_fila_crewneck.jpg",
+      "productImageUrl": null,
+      "llmSummary": "[上衣/中层上衣] FILA ATHLETICS 斐乐运动 ATHLETICS 空气层圆领套头卫衣（柔雾米白）；颜色:奶油米白拼左胸灰蓝斜纹标、左袖深蓝方框F标(浅亮中性)；版型衣长:微宽松立体版型（Regular-Loose）/常规款/约71cm；材质厚度:适中、聚酯纤维 + 棉复合空气层（Spacer/Air-layer）、待确认：常规空气层或加绒空气层；温区:单穿13-21°C，叠穿4-14°C；搭配:圆领设计非常适合叠穿带帽子的北面冲锋衣、始祖鸟硬壳或立领凯乐石黑软壳，柔和暖米白能立刻提亮黑色外套。。",
+      "specs": {
+        "brand": "FILA ATHLETICS 斐乐运动",
+        "modelName": "ATHLETICS 空气层圆领套头卫衣（柔雾米白）",
+        "sku": "A51M631203F（云菇白参考）",
+        "subCategory": "圆领空气层卫衣",
+        "layerRole": "中层上衣",
+        "color": {
+          "primary": "奶油米白",
+          "secondary": "左胸灰蓝斜纹标、左袖深蓝方框F标",
+          "hex": "#F2EAE0",
+          "tone": "浅亮中性",
+          "pattern": "纯色小字母印花"
+        },
+        "fitAndLength": {
+          "fit": "微宽松立体版型（Regular-Loose）",
+          "lengthType": "常规款",
+          "lengthCm": 71,
+          "sizeTag": "",
+          "silhouetteNotes": "空气层面料自带立体骨感不易软塌，圆领干净利落，183/143斤单穿或作连帽冲锋衣内搭都不叠帽臃肿"
+        },
+        "fabricAndWarmth": {
+          "material": "聚酯纤维 + 棉复合空气层（Spacer/Air-layer）",
+          "texture": "顺滑哑光立体空气层",
+          "thickness": "适中",
+          "lining": "待确认：常规空气层或加绒空气层",
+          "weightOrFill": "中厚立体复合结构",
+          "tempRangeC": {
+            "min": 13,
+            "max": 21
+          },
+          "layeredTempRangeC": {
+            "min": 4,
+            "max": 14
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "罗纹圆领",
+          "closure": "套头",
+          "pockets": "无",
+          "highlights": [
+            "左胸灰蓝FILA ATHLETICS斜纹印花",
+            "左袖深蓝底白F方标",
+            "挺括抗皱空气层"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "都市运动",
+            "轻通勤休闲",
+            "Clean Fit"
+          ],
+          "formality": "轻通勤",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "圆领设计非常适合叠穿带帽子的北面冲锋衣、始祖鸟硬壳或立领凯乐石黑软壳，柔和暖米白能立刻提亮黑色外套。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6uq_bdb169",
+      "owner": "male",
+      "name": "adidas Basketball 浅灰绿重磅无抽绳连帽卫衣",
+      "category": "上衣",
+      "color": "浅灰绿（雾感鼠尾草绿）",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/flatlay_11_adidas_basketball_green.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/flatlay_11_adidas_basketball_green.jpg",
+      "productImageUrl": null,
+      "llmSummary": "[上衣/中层上衣] adidas Basketball 阿迪达斯篮球 adidas Basketball 重磅无抽绳连帽卫衣（浅绿 / Halo Green 同系）；颜色:浅灰绿（雾感鼠尾草绿）拼左胸小白字adidas、背后BASKETBALL大字母(低饱和彩色)；版型衣长:宽松落肩微箱型（Oversized Unisex Fit）/常规偏利落/约71cm；材质厚度:偏厚、约65%再生聚酯纤维 + 35%棉（adidas Basketball 重磅双面针织 Doubleknit）、重磅双面针织（待确认是否微抓绒）；温区:单穿10-18°C，叠穿2-12°C；搭配:低饱和浅灰绿自带清爽彩色提亮感，非常适合叠穿 Nike 黑羽绒马甲、凯乐石黑软壳（完美满足黑外套留亮色规则！）或始祖鸟冰川灰硬壳；单穿时背后 BASKETBALL 字母也很出彩。。",
+      "specs": {
+        "brand": "adidas Basketball 阿迪达斯篮球",
+        "modelName": "adidas Basketball 重磅无抽绳连帽卫衣（浅绿 / Halo Green 同系）",
+        "sku": "",
+        "subCategory": "重磅篮球休闲连帽卫衣",
+        "layerRole": "中层上衣",
+        "color": {
+          "primary": "浅灰绿（雾感鼠尾草绿）",
+          "secondary": "左胸小白字adidas、背后BASKETBALL大字母",
+          "hex": "#B8C6B0",
+          "tone": "低饱和彩色",
+          "pattern": "正面极简左胸小字 + 背后BASKETBALL大字母印花"
+        },
+        "fitAndLength": {
+          "fit": "宽松落肩微箱型（Oversized Unisex Fit）",
+          "lengthType": "常规偏利落",
+          "lengthCm": 71,
+          "sizeTag": "",
+          "silhouetteNotes": "adidas Basketball 标志性重磅廓形：交叉无抽绳立体帽型+落肩宽胸+下摆厚罗纹收口+隐藏侧缝拉链插袋，183/143斤单穿挺括有型"
+        },
+        "fabricAndWarmth": {
+          "material": "约65%再生聚酯纤维 + 35%棉（adidas Basketball 重磅双面针织 Doubleknit）",
+          "texture": "哑光重磅挺括双面针织/空气感卫衣布",
+          "thickness": "偏厚",
+          "lining": "重磅双面针织（待确认是否微抓绒）",
+          "weightOrFill": "约380-450g/m² 重磅立体克重",
+          "tempRangeC": {
+            "min": 10,
+            "max": 18
+          },
+          "layeredTempRangeC": {
+            "min": 2,
+            "max": 12
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "双层交叉立体无抽绳连帽",
+          "closure": "套头",
+          "pockets": "两侧隐藏式拉链侧缝插袋（正面平整无袋鼠兜）",
+          "highlights": [
+            "浅灰绿/雾感鼠尾草绿（非燕麦色）",
+            "左胸白色小写adidas字样",
+            "背后醒目BASKETBALL字母印花",
+            "无抽绳立体帽型 + 隐藏侧缝拉链袋"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "美式篮球街头",
+            "Clean Fit",
+            "重磅廓形"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "低饱和浅灰绿自带清爽彩色提亮感，非常适合叠穿 Nike 黑羽绒马甲、凯乐石黑软壳（完美满足黑外套留亮色规则！）或始祖鸟冰川灰硬壳；单穿时背后 BASKETBALL 字母也很出彩。"
+        }
+      }
+    },
+    {
+      "id": "item_mxu0s6x8_62f56c",
+      "owner": "male",
+      "name": "安德玛 白色立领半拉链训练长袖（21600601-100）",
+      "category": "上衣",
+      "color": "纯白",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/flatlay_12_ua_21600601_official.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/flatlay_12_ua_21600601_official.jpg",
+      "productImageUrl": "https://images.novelship.com/product/under_armour_half-zip_training_sweatshirt_white_wi_0_41332.jpeg?fit=fill&bg=FFFFFF&trim=color&q=90&w=1200&h=1200&pad=80",
+      "llmSummary": "[上衣/贴身内搭] Under Armour 安德玛 Logo Print Half-Zip Training Sweatshirt（FW 2021 男款半拉链训练长袖）；颜色:纯白拼右胸黑色UA标(浅亮中性)；版型衣长:修身运动贴合（Fitted）/常规款/约71cm；材质厚度:适中、聚酯纤维约90%+ + 氨纶（水洗标可见 .6% SPANDEX，FW 2021 弹力训练针织）、FW 2021 秋冬训练款（待确认内里是否有细微磨毛/抓绒）；温区:单穿13-21°C，叠穿0-14°C；搭配:适合作为凯乐石黑软壳、Nike黑羽绒马甲或始祖鸟硬壳的纯白提亮内搭；注意与FILA米白卫衣、adidas浅灰绿卫衣轮换，不要总穿同一件白打底。。",
+      "specs": {
+        "brand": "Under Armour 安德玛",
+        "modelName": "Logo Print Half-Zip Training Sweatshirt（FW 2021 男款半拉链训练长袖）",
+        "sku": "21600601-100",
+        "subCategory": "半拉链运动训练长袖",
+        "layerRole": "贴身内搭",
+        "color": {
+          "primary": "纯白",
+          "secondary": "右胸黑色UA标",
+          "hex": "#FAFAFA",
+          "tone": "浅亮中性",
+          "pattern": "纯色极简右胸微标"
+        },
+        "fitAndLength": {
+          "fit": "修身运动贴合（Fitted）",
+          "lengthType": "常规款",
+          "lengthCm": 71,
+          "sizeTag": "",
+          "silhouetteNotes": "插肩袖+前身立体分割线+拇指孔袖口，183/143斤上身利落贴合、不臃肿，适合做冲锋衣/软壳/羽绒马甲内搭"
+        },
+        "fabricAndWarmth": {
+          "material": "聚酯纤维约90%+ + 氨纶（水洗标可见 .6% SPANDEX，FW 2021 弹力训练针织）",
+          "texture": "光滑微弹哑光运动针织",
+          "thickness": "适中",
+          "lining": "FW 2021 秋冬训练款（待确认内里是否有细微磨毛/抓绒）",
+          "weightOrFill": "FW 2021 常规秋冬训练厚度",
+          "tempRangeC": {
+            "min": 13,
+            "max": 21
+          },
+          "layeredTempRangeC": {
+            "min": 0,
+            "max": 14
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "立领（1/4白色半拉链）",
+          "closure": "1/4半拉链套头",
+          "pockets": "无",
+          "highlights": [
+            "精确货号 STYLE 21600601-100 (FW 2021)",
+            "右胸黑色UA标",
+            "插肩袖",
+            "袖口拇指孔",
+            "前身立体拼接线"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "运动机能",
+            "户外叠穿",
+            "Clean Fit"
+          ],
+          "formality": "居家运动",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "适合作为凯乐石黑软壳、Nike黑羽绒马甲或始祖鸟硬壳的纯白提亮内搭；注意与FILA米白卫衣、adidas浅灰绿卫衣轮换，不要总穿同一件白打底。"
+        }
+      }
+    },
+    {
+      "id": "item_male_pant01_uniqlo_482314",
+      "owner": "male",
+      "name": "优衣库 UNIQLO : C 浅麻灰宽松直筒卫裤",
+      "category": "下装",
+      "color": "浅麻灰（03 GRAY）",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_pant01_uniqlo_482314_grey.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_pant01_uniqlo_482314_grey.jpg",
+      "productImageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/471809/item/goods_03_471809.jpg",
+      "llmSummary": "[下装/下装] UNIQLO 优衣库（UNIQLO : C 系列） Sweat Wide Pants 休闲宽裤 / 卫裤（03 GRAY 浅灰）；颜色:浅麻灰（03 GRAY）拼无(浅亮中性)；版型衣长:宽松阔腿直筒（Wide Fit，垂坠感极佳）/常规及鞋面微堆/约105cm/XL 180/96B（Waist 92-100cm）码；材质厚度:轻薄、大身 67% 聚酯纤维 + 33% 棉；口袋布外侧 100% 棉 / 内侧 67% 聚酯纤维 + 33% 棉、无绒单层顺滑内里（体感轻盈偏薄）；温区:单穿11-25°C，叠穿5-25°C；搭配:版型极其优秀的浅灰神裤！配始祖鸟冰川蓝、绿色阿迪 Basketball 卫衣、FILA 藏青卫衣都非常高级；注意穿黑色外套搭这条灰裤时（遵守留亮色规则），内搭避免再选灰色，用纯白/米沙内搭或亮白/冰蓝鞋提亮。。",
+      "specs": {
+        "brand": "UNIQLO 优衣库（UNIQLO : C 系列）",
+        "modelName": "Sweat Wide Pants 休闲宽裤 / 卫裤（03 GRAY 浅灰）",
+        "sku": "341-482314",
+        "subCategory": "宽松直筒垂感卫裤",
+        "layerRole": "下装",
+        "color": {
+          "primary": "浅麻灰（03 GRAY）",
+          "secondary": "无",
+          "hex": "#C5C7C9",
+          "tone": "浅亮中性",
+          "pattern": "纯色麻灰"
+        },
+        "fitAndLength": {
+          "fit": "宽松阔腿直筒（Wide Fit，垂坠感极佳）",
+          "lengthType": "常规及鞋面微堆",
+          "lengthCm": 105,
+          "sizeTag": "XL 180/96B（Waist 92-100cm）",
+          "silhouetteNotes": "UNIQLO:C 爆款神裤廓形，XL 码大廓形阔腿配 183/143斤极显松弛高街感；裤脚直筒微盖鞋面，与 Samba OG、ASICS 亮白跑鞋、Nike SB Dunk 都能自然堆叠出好看裤型"
+        },
+        "fabricAndWarmth": {
+          "material": "大身 67% 聚酯纤维 + 33% 棉；口袋布外侧 100% 棉 / 内侧 67% 聚酯纤维 + 33% 棉",
+          "texture": "表面挺括棉感、内里顺滑聚酯纤维双面针织（不易鼓包变形）",
+          "thickness": "轻薄",
+          "lining": "无绒单层顺滑内里（体感轻盈偏薄）",
+          "weightOrFill": "轻薄单层双面卫衣料",
+          "tempRangeC": {
+            "min": 11,
+            "max": 25
+          },
+          "layeredTempRangeC": {
+            "min": 5,
+            "max": 25
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "三道明线宽边松紧腰 + 内侧抽绳",
+          "closure": "松紧腰套穿抽绳",
+          "pockets": "两侧斜插袋 + 后侧贴袋",
+          "highlights": [
+            "水洗标实测货号 341-482314（UNIQLO:C 系列 03 GRAY 浅灰）",
+            "67%聚酯+33%棉经典挺括配方，自带高级垂感且不鼓膝盖",
+            "单层无绒体感偏薄透气，春秋单穿、深冬加秋裤都很顺滑",
+            "XL 180/96B 宽松直筒版型，走 Clean Fit / 街头休闲通杀"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "Clean Fit",
+            "松弛休闲",
+            "日系阔腿",
+            "高垂感卫裤"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "版型极其优秀的浅灰神裤！配始祖鸟冰川蓝、绿色阿迪 Basketball 卫衣、FILA 藏青卫衣都非常高级；注意穿黑色外套搭这条灰裤时（遵守留亮色规则），内搭避免再选灰色，用纯白/米沙内搭或亮白/冰蓝鞋提亮。"
+        }
+      }
+    },
+    {
+      "id": "item_male_pant02_cream_cotton",
+      "owner": "male",
+      "name": "米白色 100% 纯棉抽绳宽松直筒休闲裤",
+      "category": "下装",
+      "color": "米白/浅燕麦白",
+      "season": "春/夏/秋",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/seedream_male_1797682303519_094165.png",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/seedream_male_1797682303519_094165.png",
+      "productImageUrl": null,
+      "llmSummary": "[下装/下装] 无品牌 / 线下自购 米白 100% 纯棉抽绳直筒休闲裤；颜色:米白/浅燕麦白拼金属纽扣铆钉 + 金属头同色抽绳(浅亮中性)；版型衣长:宽松直筒微弯刀廓形（Relaxed Wide Straight）/常规全长；材质厚度:轻薄、100% 纯棉（水洗标实测，哑光透气斜纹休闲棉布）、无内里单层纯棉（体感轻盈偏薄）；温区:单穿12-28°C，叠穿6-28°C；搭配:所有黑色外套的绝配提亮下装！搭凯乐石 M8 玄青黑软壳、Nike 黑羽绒马甲、阿迪 F1 黑半拉链、迪卡侬黑摇粒绒或阿迪绿色 Basketball 卫衣都能瞬间拉高质感；配 KEEN Jasper 卡其紫鞋带或 Samba OG 非常耐看。。",
+      "specs": {
+        "brand": "无品牌 / 线下自购",
+        "modelName": "米白 100% 纯棉抽绳直筒休闲裤",
+        "sku": "",
+        "subCategory": "宽松直筒纯棉休闲裤 / 工装奇诺裤",
+        "layerRole": "下装",
+        "color": {
+          "primary": "米白/浅燕麦白",
+          "secondary": "金属纽扣铆钉 + 金属头同色抽绳",
+          "hex": "#E6E1D5",
+          "tone": "浅亮中性",
+          "pattern": "纯色极简明线"
+        },
+        "fitAndLength": {
+          "fit": "宽松直筒微弯刀廓形（Relaxed Wide Straight）",
+          "lengthType": "常规全长",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "经典日系 City Boy 浅米白棉裤剪裁，膝盖处带微弱立体省道，上身干净舒展；183/143斤穿它能把深色上半身衬得极有清爽质感"
+        },
+        "fabricAndWarmth": {
+          "material": "100% 纯棉（水洗标实测，哑光透气斜纹休闲棉布）",
+          "texture": "干爽哑光微挺纯棉斜纹布",
+          "thickness": "轻薄",
+          "lining": "无内里单层纯棉（体感轻盈偏薄）",
+          "weightOrFill": "单层轻薄纯棉",
+          "tempRangeC": {
+            "min": 12,
+            "max": 28
+          },
+          "layeredTempRangeC": {
+            "min": 6,
+            "max": 28
+          },
+          "seasons": [
+            "春",
+            "夏",
+            "秋"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "腰带环 + 金属纽扣拉链门襟 + 腰头同色抽绳",
+          "closure": "纽扣拉链 + 抽绳双重调节",
+          "pockets": "前侧圆弧插袋配金属撞钉 + 常规后袋",
+          "highlights": [
+            "水洗标实测 100% 纯棉，透气亲肤不闷汗",
+            "暖调米白色，是男生衣橱里最高级的亮色提亮下装",
+            "腰带环 + 纽扣拉链 + 抽绳三合一，轻通勤和休闲切换自如",
+            "单层轻薄体感，春夏秋三季覆盖率极高"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "Clean Fit",
+            "City Boy",
+            "山系休闲",
+            "浅色提亮"
+          ],
+          "formality": "轻通勤",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "所有黑色外套的绝配提亮下装！搭凯乐石 M8 玄青黑软壳、Nike 黑羽绒马甲、阿迪 F1 黑半拉链、迪卡侬黑摇粒绒或阿迪绿色 Basketball 卫衣都能瞬间拉高质感；配 KEEN Jasper 卡其紫鞋带或 Samba OG 非常耐看。"
+        }
+      }
+    },
+    {
+      "id": "item_male_pant03_adidas_blk_3s",
+      "owner": "male",
+      "name": "adidas Originals 三叶草 黑色炭灰三条纹梭织阔腿运动长裤",
+      "category": "下装",
+      "color": "纯黑",
+      "season": "春/夏/秋",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/seedream_male_1797682303298_6ba9b8.png",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/seedream_male_1797682303298_6ba9b8.png",
+      "productImageUrl": null,
+      "llmSummary": "[下装/下装] adidas Originals 阿迪达斯三叶草 黑灰三条纹梭织阔腿运动长裤（22/07 产季）；颜色:纯黑拼侧缝炭灰三条纹 + 左大腿暗灰三叶草刺绣标(深暗中性)；版型衣长:宽松阔腿直筒（Loose Wide Leg）/常规全长微堆/XL 175/96A码；材质厚度:轻薄、单层轻薄哑光机能梭织面料（尼龙/再生聚酯运动梭织）、无绒单层轻薄梭织（透气防风）；温区:单穿12-28°C，叠穿6-28°C，防风；搭配:运动街头感最强的薄款黑裤！配阿迪 F1 半拉链、阿迪绿色 Basketball 重磅卫衣、维动速干长袖或安德玛白半拉链都很对味；脚上搭 Nike 飞马 42 黑武士、李宁 JB1 咖啡或 ASICS 亮白跑鞋（穿黑外套时记得内搭或鞋子留亮色）。。",
+      "specs": {
+        "brand": "adidas Originals 阿迪达斯三叶草",
+        "modelName": "黑灰三条纹梭织阔腿运动长裤（22/07 产季）",
+        "sku": "",
+        "subCategory": "宽松阔腿梭织运动长裤",
+        "layerRole": "下装",
+        "color": {
+          "primary": "纯黑",
+          "secondary": "侧缝炭灰三条纹 + 左大腿暗灰三叶草刺绣标",
+          "hex": "#1E2023",
+          "tone": "深暗中性",
+          "pattern": "侧缝低调炭灰三条纹"
+        },
+        "fitAndLength": {
+          "fit": "宽松阔腿直筒（Loose Wide Leg）",
+          "lengthType": "常规全长微堆",
+          "lengthCm": null,
+          "sizeTag": "XL 175/96A",
+          "silhouetteNotes": "宽阔挺括的梭织伞兵/运动阔腿轮廓，比传统白三条纹更克制酷帅；183/143斤穿 XL 刚好落到鞋面，搭复古运动鞋、篮球鞋或 GORE-TEX 机能跑鞋都很帅气"
+        },
+        "fabricAndWarmth": {
+          "material": "单层轻薄哑光机能梭织面料（尼龙/再生聚酯运动梭织）",
+          "texture": "轻盈干爽、轻微抗皱哑光梭织面",
+          "thickness": "轻薄",
+          "lining": "无绒单层轻薄梭织（透气防风）",
+          "weightOrFill": "轻薄单层梭织",
+          "tempRangeC": {
+            "min": 12,
+            "max": 28
+          },
+          "layeredTempRangeC": {
+            "min": 6,
+            "max": 28
+          },
+          "seasons": [
+            "春",
+            "夏",
+            "秋"
+          ],
+          "windproof": true,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "暗扣拉链门襟 + 腰带环 + 松紧抽绳腰头",
+          "closure": "门襟按扣拉链 + 抽绳",
+          "pockets": "两侧插袋",
+          "highlights": [
+            "三叶草水洗标实测：22/07 产季 / 中国尺码 XL 175/96A",
+            "低调的黑底拼炭灰三条纹 + 暗灰三叶草小标，酷感强不花哨",
+            "带腰带环+暗扣门襟+抽绳，兼具工装裤仪式感与运动裤舒适度",
+            "单层轻薄梭织带一定防风性，春夏秋街头运动主力黑裤"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "街头运动",
+            "暗黑机能",
+            "三叶草复古",
+            "阔腿裤"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "运动街头感最强的薄款黑裤！配阿迪 F1 半拉链、阿迪绿色 Basketball 重磅卫衣、维动速干长袖或安德玛白半拉链都很对味；脚上搭 Nike 飞马 42 黑武士、李宁 JB1 咖啡或 ASICS 亮白跑鞋（穿黑外套时记得内搭或鞋子留亮色）。"
+        }
+      }
+    },
+    {
+      "id": "item_male_pant04_black_pleated",
+      "owner": "male",
+      "name": "纯黑单褶立体弯刀阔腿机能休闲裤",
+      "category": "下装",
+      "color": "纯黑",
+      "season": "春/夏/秋",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/seedream_male_1797682320458_c233c3.png",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/seedream_male_1797682320458_c233c3.png",
+      "productImageUrl": null,
+      "llmSummary": "[下装/下装] 无品牌 / 线下自购 纯黑单褶立体弯刀阔腿机能裤；颜色:纯黑拼极简同色哑光纽扣(深暗中性)；版型衣长:阔腿弯刀立体廓形（Wide Balloon / Parachute Fit）/常规全长微收脚口；材质厚度:轻薄、100% 聚酯纤维（水洗标实测：100% Polyester，轻薄哑光挺括机能布）、无内里单层轻薄聚酯（体感爽滑偏薄）；温区:单穿12-28°C，叠穿6-28°C，防风；搭配:整个裤柜廓形感最强的极简黑裤！配始祖鸟 Beta LT 冰川蓝、北面 1990 黑白拼色冲锋衣、攀山鼠米沙长袖或安德玛白半拉链都极其高级；脚下搭 KEEN Jasper 浅卡其紫鞋带、Samba OG 或 Sean Cliver 冰蓝 Dunk 都很绝。。",
+      "specs": {
+        "brand": "无品牌 / 线下自购",
+        "modelName": "纯黑单褶立体弯刀阔腿机能裤",
+        "sku": "",
+        "subCategory": "日系单褶弯刀阔腿机能裤 / 伞兵裤",
+        "layerRole": "下装",
+        "color": {
+          "primary": "纯黑",
+          "secondary": "极简同色哑光纽扣",
+          "hex": "#191A1D",
+          "tone": "深暗中性",
+          "pattern": "纯色立体打褶廓形"
+        },
+        "fitAndLength": {
+          "fit": "阔腿弯刀立体廓形（Wide Balloon / Parachute Fit）",
+          "lengthType": "常规全长微收脚口",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "前腰单褶+膝部立体省道撑起干净利落的弧形弯刀腿型，脚口微收不拖地；183/143斤穿这种挺括立体黑裤极具日系设计师/城市户外高级感"
+        },
+        "fabricAndWarmth": {
+          "material": "100% 聚酯纤维（水洗标实测：100% Polyester，轻薄哑光挺括机能布）",
+          "texture": "利落哑光垂挺、不易起皱的轻质机能聚酯",
+          "thickness": "轻薄",
+          "lining": "无内里单层轻薄聚酯（体感爽滑偏薄）",
+          "weightOrFill": "轻薄单层聚酯机能布",
+          "tempRangeC": {
+            "min": 12,
+            "max": 28
+          },
+          "layeredTempRangeC": {
+            "min": 6,
+            "max": 28
+          },
+          "seasons": [
+            "春",
+            "夏",
+            "秋"
+          ],
+          "windproof": true,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "腰带环 + 纽扣门襟 + 前腰单褶",
+          "closure": "纽扣拉链门襟",
+          "pockets": "两侧隐形斜插袋",
+          "highlights": [
+            "水洗标实测 100% 聚酯纤维，挺括抗皱、打理极省心",
+            "前腰单褶 + 膝盖立体弯刀省道，裤型建筑感极强",
+            "裤脚微收/抽绳结构，不压鞋面，特别衬低帮球鞋和山系鞋",
+            "极简纯黑无大标，山系户外与日系 Clean Fit 无缝通吃"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "日系机能",
+            "Gorpcore",
+            "Clean Fit",
+            "弯刀阔腿裤"
+          ],
+          "formality": "轻通勤",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "整个裤柜廓形感最强的极简黑裤！配始祖鸟 Beta LT 冰川蓝、北面 1990 黑白拼色冲锋衣、攀山鼠米沙长袖或安德玛白半拉链都极其高级；脚下搭 KEEN Jasper 浅卡其紫鞋带、Samba OG 或 Sean Cliver 冰蓝 Dunk 都很绝。"
+        }
+      }
+    },
+    {
+      "id": "item_male_pant05_iceblue_denim",
+      "owner": "male",
+      "name": "极浅冰蓝水洗松紧抽绳宽松牛仔裤",
+      "category": "下装",
+      "color": "极浅水洗冰蓝/泛白浅蓝",
+      "season": "春/夏/秋",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/seedream_male_1797682327566_d8d727.png",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/seedream_male_1797682327566_d8d727.png",
+      "productImageUrl": null,
+      "llmSummary": "[下装/下装] 无品牌 / 线下自购 极浅水洗冰蓝松紧抽绳薄牛仔裤；颜色:极浅水洗冰蓝/泛白浅蓝拼米白色平织棉抽绳(浅亮中性)；版型衣长:宽松直筒松弛版型（Relaxed Straight）/常规全长；材质厚度:轻薄、78.1% 棉 + 16.0% 粘纤 + 5.9% 聚酯纤维（水洗轻薄牛仔，FZ/T81006-2017）、无内里单层薄牛仔（棉粘纤混纺手感软凉）；温区:单穿13-29°C，叠穿8-29°C；搭配:春夏秋极佳的浅蓝提亮下装！与始祖鸟 Beta LT 冰川蓝（同色系深浅呼应）、Sean Cliver 冰蓝金勾 Dunk、ASICS 亮白跑鞋、adidas 蛋黄哥帆布鞋、攀山鼠米沙长袖或黑外套都能搭出非常干净的高级层次。。",
+      "specs": {
+        "brand": "无品牌 / 线下自购",
+        "modelName": "极浅水洗冰蓝松紧抽绳薄牛仔裤",
+        "sku": "553-386-GM",
+        "subCategory": "浅色水洗松紧腰宽松牛仔裤",
+        "layerRole": "下装",
+        "color": {
+          "primary": "极浅水洗冰蓝/泛白浅蓝",
+          "secondary": "米白色平织棉抽绳",
+          "hex": "#D5DFEA",
+          "tone": "浅亮中性",
+          "pattern": "自然泛白水洗牛仔纹理"
+        },
+        "fitAndLength": {
+          "fit": "宽松直筒松弛版型（Relaxed Straight）",
+          "lengthType": "常规全长",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "棉+粘纤混纺带来比硬牛仔柔和得多的自然垂坠感，松紧抽绳腰穿脱轻松；极浅泛白冰蓝色在 183/143斤身材上非常显清爽少年气"
+        },
+        "fabricAndWarmth": {
+          "material": "78.1% 棉 + 16.0% 粘纤 + 5.9% 聚酯纤维（水洗轻薄牛仔，FZ/T81006-2017）",
+          "texture": "柔软垂顺、透气不闷的轻薄水洗牛仔布",
+          "thickness": "轻薄",
+          "lining": "无内里单层薄牛仔（棉粘纤混纺手感软凉）",
+          "weightOrFill": "轻薄春夏秋水洗牛仔",
+          "tempRangeC": {
+            "min": 13,
+            "max": 29
+          },
+          "layeredTempRangeC": {
+            "min": 8,
+            "max": 29
+          },
+          "seasons": [
+            "春",
+            "夏",
+            "秋"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "全周松紧打褶牛仔腰头 + 米白扁抽绳",
+          "closure": "松紧抽绳套穿",
+          "pockets": "两侧斜插袋",
+          "highlights": [
+            "水洗标实测款号 553-386-GM，成分 78.1%棉 + 16%粘纤 + 5.9%聚酯",
+            "含 16% 粘纤，上身垂顺凉爽不硬邦邦，春夏秋极舒适",
+            "极浅水洗冰蓝色 + 米白抽绳，自带清新 Clean 提亮效果",
+            "轻松化解深色外套、黑卫衣或黑鞋的厚重感"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "清爽牛仔",
+            "少年休闲",
+            "浅色提亮",
+            "春夏秋主力"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "春夏秋极佳的浅蓝提亮下装！与始祖鸟 Beta LT 冰川蓝（同色系深浅呼应）、Sean Cliver 冰蓝金勾 Dunk、ASICS 亮白跑鞋、adidas 蛋黄哥帆布鞋、攀山鼠米沙长袖或黑外套都能搭出非常干净的高级层次。"
+        }
+      }
+    },
+    {
+      "id": "item_male_pant06_black_thick",
+      "owner": "male",
+      "name": "纯黑偏厚松紧抽绳宽松直筒休闲卫裤",
+      "category": "下装",
+      "color": "纯黑",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "ai_flatlay",
+      "flatlayRepoPath": "data/images/flatlays/seedream_male_1797682322670_aca40a.png",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/seedream_male_1797682322670_aca40a.png",
+      "productImageUrl": null,
+      "llmSummary": "[下装/下装] 无品牌 / 线下自购 纯黑偏厚松紧抽绳直筒休闲卫裤（无标）；颜色:纯黑拼同色黑色宽布抽绳(深暗中性)；版型衣长:宽松直筒微阔版型（Relaxed Straight）/常规全长；材质厚度:偏厚、无水洗标（目测哑光厚实棉混纺/重磅卫裤针织面料）、偏厚保暖面料（用户确认较其余单层薄裤更厚）；温区:单穿2-17°C，叠穿-5-17°C；搭配:低温天（15°C 以下）最省心的主力黑裤！配始祖鸟冰川蓝、北面 1990 黑白冲锋衣、PUMA 羽绒服或公鸡套头冲锋衣都很稳；若搭配纯黑外套（凯乐石 M8 / Nike 黑羽绒马甲 / 迪卡侬黑摇粒绒），内搭务必用米沙/白打底，或脚下换 ASICS 白鞋 / KEEN 卡其紫鞋带 / 冰蓝 Dunk 留亮色。。",
+      "specs": {
+        "brand": "无品牌 / 线下自购",
+        "modelName": "纯黑偏厚松紧抽绳直筒休闲卫裤（无标）",
+        "sku": "",
+        "subCategory": "秋冬偏厚直筒休闲卫裤",
+        "layerRole": "下装",
+        "color": {
+          "primary": "纯黑",
+          "secondary": "同色黑色宽布抽绳",
+          "hex": "#18191B",
+          "tone": "深暗中性",
+          "pattern": "纯色极简"
+        },
+        "fitAndLength": {
+          "fit": "宽松直筒微阔版型（Relaxed Straight）",
+          "lengthType": "常规全长",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "面料偏厚实自带骨感垂坠，直筒开放裤脚顺滑落于鞋面；183/143斤在冷天搭羽绒服、软壳、冲锋衣非常稳重耐看，不显单薄"
+        },
+        "fabricAndWarmth": {
+          "material": "无水洗标（目测哑光厚实棉混纺/重磅卫裤针织面料）",
+          "texture": "厚实柔软哑光垂顺质感",
+          "thickness": "偏厚",
+          "lining": "偏厚保暖面料（用户确认较其余单层薄裤更厚）",
+          "weightOrFill": "偏厚秋冬重磅裤型",
+          "tempRangeC": {
+            "min": 2,
+            "max": 17
+          },
+          "layeredTempRangeC": {
+            "min": -5,
+            "max": 17
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "松紧腰头 + 同色宽扁抽绳",
+          "closure": "松紧腰套穿系带",
+          "pockets": "两侧斜插袋",
+          "highlights": [
+            "用户明确标注：较其余五条薄裤更厚实，是冷天主力长裤",
+            "纯黑极简无大标，直筒开放裤脚干净利落",
+            "松紧系带腰舒适无束缚，内叠秋裤也宽松自如",
+            "覆盖 2–17°C 单穿及 -5°C 叠穿，补齐男生秋冬下装刚需"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "秋冬主力",
+            "极简纯黑",
+            "保暖休闲",
+            "百搭直筒"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "低温天（15°C 以下）最省心的主力黑裤！配始祖鸟冰川蓝、北面 1990 黑白冲锋衣、PUMA 羽绒服或公鸡套头冲锋衣都很稳；若搭配纯黑外套（凯乐石 M8 / Nike 黑羽绒马甲 / 迪卡侬黑摇粒绒），内搭务必用米沙/白打底，或脚下换 ASICS 白鞋 / KEEN 卡其紫鞋带 / 冰蓝 Dunk 留亮色。"
+        }
+      }
+    },
+    {
+      "id": "item_male_shoe01_asics",
+      "owner": "male",
+      "name": "ASICS 亚瑟士 GT-2000 13 亮白纯银缓震支撑跑鞋",
+      "category": "鞋子",
+      "color": "亮白/米白",
+      "season": "春/夏/秋",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_shoe01_asics_gt2000_13.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_shoe01_asics_gt2000_13.jpg",
+      "productImageUrl": "https://image.goat.com/transform/v1/attachments/product_template_pictures/images/109/359/745/original/1011C098_100.png.png",
+      "llmSummary": "[鞋子/鞋履] ASICS 亚瑟士 GT-2000 13（Brilliant White / Pure Silver）；颜色:亮白/米白拼纯银虎爪条纹 + 浅奶油中底(浅亮中性)；版型衣长:标准略宽前掌鞋楦（舒适不挤脚）/低帮；材质厚度:轻薄、工程提花透气网布 + 全掌 FF BLAST™ PLUS 缓震中底 + 后跟内置 PureGEL™ + AHARPLUS™ 耐磨大底、透气织物内里 + OrthoLite™ X-30 缓震鞋垫；温区:单穿10-32°C，叠穿5-32°C；搭配:非常干净的浅亮白色系鞋款，穿凯乐石黑软壳、Nike 黑羽绒马甲或阿迪 F1 黑半拉链时用它收尾能极佳地提亮下盘、避免全身沉闷；春夏配维动速干长袖/攀山鼠米沙长袖也极其契合。。",
+      "specs": {
+        "brand": "ASICS 亚瑟士",
+        "modelName": "GT-2000 13（Brilliant White / Pure Silver）",
+        "sku": "1011C098-100",
+        "subCategory": "轻质稳定支撑慢跑鞋",
+        "layerRole": "鞋履",
+        "color": {
+          "primary": "亮白/米白",
+          "secondary": "纯银虎爪条纹 + 浅奶油中底",
+          "hex": "#F2EFE9",
+          "tone": "浅亮中性",
+          "pattern": "浅灰银侧标纯色网面"
+        },
+        "fitAndLength": {
+          "fit": "标准略宽前掌鞋楦（舒适不挤脚）",
+          "lengthType": "低帮",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "8mm 坡差流线厚底（自然增高约 3.2cm），视觉轻盈干净；183/143斤配束脚卫裤、直筒机能裤或休闲短裤都很协调"
+        },
+        "fabricAndWarmth": {
+          "material": "工程提花透气网布 + 全掌 FF BLAST™ PLUS 缓震中底 + 后跟内置 PureGEL™ + AHARPLUS™ 耐磨大底",
+          "texture": "轻盈透气哑光提花网面",
+          "thickness": "轻薄",
+          "lining": "透气织物内里 + OrthoLite™ X-30 缓震鞋垫",
+          "weightOrFill": "约 275g（男款单只）",
+          "tempRangeC": {
+            "min": 10,
+            "max": 32
+          },
+          "layeredTempRangeC": {
+            "min": 5,
+            "max": 32
+          },
+          "seasons": [
+            "春",
+            "夏",
+            "秋"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "低帮泡棉护踝鞋领 + 后跟针织提环",
+          "closure": "系带",
+          "pockets": "无",
+          "highlights": [
+            "货号 1011C098-100（Brilliant White / Pure Silver）",
+            "全掌 FF BLAST+ 泡棉 + 后跟 PureGEL 缓震，暴走脚感极佳",
+            "3D GUIDANCE SYSTEM™ 稳定支撑，久站久走不累脚",
+            "奶油白中底自带柔和 Clean 质感",
+            "高透气工程提花网布，春夏季主力舒适鞋"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "慢跑运动",
+            "Clean Fit",
+            "日常暴走",
+            "浅色提亮"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "非常干净的浅亮白色系鞋款，穿凯乐石黑软壳、Nike 黑羽绒马甲或阿迪 F1 黑半拉链时用它收尾能极佳地提亮下盘、避免全身沉闷；春夏配维动速干长袖/攀山鼠米沙长袖也极其契合。"
+        }
+      }
+    },
+    {
+      "id": "item_male_shoe02_gudetama",
+      "owner": "male",
+      "name": "adidas neo × 蛋黄哥 Gudetama Bravada Mid 白色高帮帆布鞋",
+      "category": "鞋子",
+      "color": "纯白",
+      "season": "春/夏/秋",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_shoe02_adidas_gudetama_fy2939.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_shoe02_adidas_gudetama_fy2939.jpg",
+      "productImageUrl": "https://image.rakuten.co.jp/hibinotane/cabinet/tm22/imgrc0147261357.jpg",
+      "llmSummary": "[鞋子/鞋履] adidas neo 阿迪达斯（× Sanrio Gudetama） Bravada Mid × Gudetama（White / Yellow 蛋黄哥满印）；颜色:纯白拼蛋黄哥满印（黄/黑）+ 亮黄鞋带头 + 黑色围边线(浅亮中性)；版型衣长:常规偏修长硫化帆布鞋楦/中高帮；材质厚度:适中、纯棉帆布鞋面 + Cloudfoam 缓震鞋垫 + 橡胶防撞鞋头 + 硫化橡胶外底、透气棉质织物内里；温区:单穿10-28°C，叠穿5-28°C；搭配:自带玩味与亮黄点缀的提亮单品！全身穿搭偏素（如黑色外套+纯色内搭+深色直筒裤）时穿它能立刻点亮造型、增加松弛感与少年气；注意上半身印花不宜过多，避免视觉杂乱。。",
+      "specs": {
+        "brand": "adidas neo 阿迪达斯（× Sanrio Gudetama）",
+        "modelName": "Bravada Mid × Gudetama（White / Yellow 蛋黄哥满印）",
+        "sku": "FY2939",
+        "subCategory": "联名印花中高帮滑板帆布鞋",
+        "layerRole": "鞋履",
+        "color": {
+          "primary": "纯白",
+          "secondary": "蛋黄哥满印（黄/黑）+ 亮黄鞋带头 + 黑色围边线",
+          "hex": "#F7F6F2",
+          "tone": "浅亮中性",
+          "pattern": "满印卡通蛋黄哥印花"
+        },
+        "fitAndLength": {
+          "fit": "常规偏修长硫化帆布鞋楦",
+          "lengthType": "中高帮",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "包踝中帮滑板硫化轮廓（底厚约 2.5cm）；搭直筒牛仔裤、宽松工装裤或九分休闲裤露出鞋帮趣味印花最佳，避免过窄小脚裤卡帮"
+        },
+        "fabricAndWarmth": {
+          "material": "纯棉帆布鞋面 + Cloudfoam 缓震鞋垫 + 橡胶防撞鞋头 + 硫化橡胶外底",
+          "texture": "挺括哑光纯棉帆布",
+          "thickness": "适中",
+          "lining": "透气棉质织物内里",
+          "weightOrFill": "约 390g（单只）",
+          "tempRangeC": {
+            "min": 10,
+            "max": 28
+          },
+          "layeredTempRangeC": {
+            "min": 5,
+            "max": 28
+          },
+          "seasons": [
+            "春",
+            "夏",
+            "秋"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "中高帮帆布护踝 + 后跟织带提环",
+          "closure": "系带（白色扁鞋带配亮黄鞋带头）",
+          "pockets": "无",
+          "highlights": [
+            "货号 FY2939（三丽鸥蛋黄哥联名限定款）",
+            "纯白帆布满印多种姿态蛋黄哥涂鸦 + 白色三条纹",
+            "细节亮黄色鞋带头与蛋黄主色调呼应",
+            "内置 Cloudfoam 缓震鞋垫，比普通帆布鞋更软弹",
+            "白色围条加单道黑线，保留经典街头硫化味"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "趣味联名",
+            "街头滑板",
+            "日系休闲",
+            "浅色提亮"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "自带玩味与亮黄点缀的提亮单品！全身穿搭偏素（如黑色外套+纯色内搭+深色直筒裤）时穿它能立刻点亮造型、增加松弛感与少年气；注意上半身印花不宜过多，避免视觉杂乱。"
+        }
+      }
+    },
+    {
+      "id": "item_male_shoe03_peg42gtx",
+      "owner": "male",
+      "name": "Nike 耐克 Pegasus 42 GORE-TEX 黑武士防水跑鞋",
+      "category": "鞋子",
+      "color": "纯黑/煤黑",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_shoe03_nike_peg42_gtx_iq0450.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_shoe03_nike_peg42_gtx_iq0450.jpg",
+      "productImageUrl": "https://image.rakuten.co.jp/shoesnuts/cabinet/nike202609/iq0450-005m01.jpg",
+      "llmSummary": "[鞋子/鞋履] Nike 耐克 Pegasus 42 GORE-TEX（Black / Off Noir / Dark Grey）；颜色:纯黑/煤黑拼灰黑斑点透气窗 + 银灰反光条 + 黑金 GORE-TEX 织标(深暗中性)；版型衣长:标准略宽前掌鞋楦（飞马 42 升级加宽鞋头）/低帮；材质厚度:偏厚、GORE-TEX 防水透气科技网面 + ReactX 泡棉中底 + 全掌曲面 Air Zoom 气垫 + Storm-Tread 防滑湿地大底、全内衬 GORE-TEX 防水膜内里（防风保暖）；温区:单穿0-22°C，叠穿-5-22°C，防风/防泼水；搭配:雨雪天与秋冬通勤的主力神鞋！与始祖鸟 Beta LT 冰川蓝、北面 1990 黑白拼色 GTX 冲锋衣或凯乐石 M8 软壳天作之合（若搭配黑外套，内搭务必保留亮色如攀山鼠米沙或安德玛白，避免全身黑灰沉闷）。。",
+      "specs": {
+        "brand": "Nike 耐克",
+        "modelName": "Pegasus 42 GORE-TEX（Black / Off Noir / Dark Grey）",
+        "sku": "IQ0450-005",
+        "subCategory": "全天候 GORE-TEX 防水缓震跑鞋",
+        "layerRole": "鞋履",
+        "color": {
+          "primary": "纯黑/煤黑",
+          "secondary": "灰黑斑点透气窗 + 银灰反光条 + 黑金 GORE-TEX 织标",
+          "hex": "#1C1E21",
+          "tone": "深暗中性",
+          "pattern": "全黑暗黑机能压胶拼接"
+        },
+        "fitAndLength": {
+          "fit": "标准略宽前掌鞋楦（飞马 42 升级加宽鞋头）",
+          "lengthType": "低帮",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "10mm 坡差流线厚底（增高约 3.5cm），线条利落不笨重；183/143斤搭机能裤、冲锋裤或深色直筒工装裤非常显腿型，兼具暗黑 Gorpcore 机能感"
+        },
+        "fabricAndWarmth": {
+          "material": "GORE-TEX 防水透气科技网面 + ReactX 泡棉中底 + 全掌曲面 Air Zoom 气垫 + Storm-Tread 防滑湿地大底",
+          "texture": "哑光防水压胶织物拼接亮面黑 Swoosh",
+          "thickness": "偏厚",
+          "lining": "全内衬 GORE-TEX 防水膜内里（防风保暖）",
+          "weightOrFill": "约 323g（男款 US10）",
+          "tempRangeC": {
+            "min": 0,
+            "max": 22
+          },
+          "layeredTempRangeC": {
+            "min": -5,
+            "max": 22
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": true,
+          "waterResistant": true
+        },
+        "details": {
+          "collar": "低帮包裹鞋领 + 后跟尼龙提环 + 外侧黑金 GORE-TEX 缝标",
+          "closure": "系带",
+          "pockets": "无",
+          "highlights": [
+            "货号 IQ0450-005（飞马 42 GORE-TEX 全黑黑武士）",
+            "GORE-TEX 防水透气鞋面，雨雪天气通勤完全不湿脚",
+            "ReactX 泡棉 + 全掌曲面 Air Zoom 气垫，缓震回弹一流",
+            "Storm-Tread 湿地高抓地大底 + 鞋身 360° 银灰反光条",
+            "外侧鞋头 4 枚微缩天气图标压印 + 水平纹路雕塑中底"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "暗黑机能",
+            "Gorpcore",
+            "雨雪通勤",
+            "城市户外"
+          ],
+          "formality": "轻通勤",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "雨雪天与秋冬通勤的主力神鞋！与始祖鸟 Beta LT 冰川蓝、北面 1990 黑白拼色 GTX 冲锋衣或凯乐石 M8 软壳天作之合（若搭配黑外套，内搭务必保留亮色如攀山鼠米沙或安德玛白，避免全身黑灰沉闷）。"
+        }
+      }
+    },
+    {
+      "id": "item_male_shoe04_jb1",
+      "owner": "male",
+      "name": "Li-Ning 李宁 JB 1 巴特勒一代 咖啡配色实战篮球鞋",
+      "category": "鞋子",
+      "color": "深黑/黑咖",
+      "season": "春/夏/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_shoe04_lining_jb1_coffee_abas051.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_shoe04_lining_jb1_coffee_abas051.jpg",
+      "productImageUrl": "https://images.novelship.com/product/li-ning_jb1__coffee__abas051-14_0_29753.jpeg?fit=fill&bg=FFFFFF&trim=color&q=90&w=1200",
+      "llmSummary": "[鞋子/鞋履] Li-Ning 李宁 Jimmy Butler 1（JB 1 'Coffee' 巴特勒一代 咖啡）；颜色:深黑/黑咖拼奶油米白大底与镂空李宁标 + 深咖啡棕内衬 + 黑白斑点鞋带(深暗中性)；版型衣长:实战包裹鞋楦（中足锁定紧致）/低帮；材质厚度:适中、BOOM FIBER 䨻丝高强编织鞋面 + 全掌䨻（BOOM）轻弹中底 + 全掌异形碳纤维板 + HC LOC 蜂巢止滑大底、深浓缩咖啡棕泡棉鞋领内衬 + 后跟环扣提环；温区:单穿8-28°C，叠穿5-28°C；搭配:兼具顶级篮球实战性能与运动街头张力；奶油米白大底与鞋标自带提亮过渡，搭配绿色阿迪达斯 Basketball 重磅卫衣、PUMA 连帽卫衣或运动速干套装非常有整体感。。",
+      "specs": {
+        "brand": "Li-Ning 李宁",
+        "modelName": "Jimmy Butler 1（JB 1 'Coffee' 巴特勒一代 咖啡）",
+        "sku": "ABAS051-14",
+        "subCategory": "低帮旗舰实战篮球鞋",
+        "layerRole": "鞋履",
+        "color": {
+          "primary": "深黑/黑咖",
+          "secondary": "奶油米白大底与镂空李宁标 + 深咖啡棕内衬 + 黑白斑点鞋带",
+          "hex": "#262322",
+          "tone": "深暗中性",
+          "pattern": "黑白撞色锯齿大底拼格栅TPU"
+        },
+        "fitAndLength": {
+          "fit": "实战包裹鞋楦（中足锁定紧致）",
+          "lengthType": "低帮",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "流线低帮实战廓形，宽大防侧翻外底+奶油白锯齿包边极有辨识度；除球场实战外，日常搭宽松运动卫裤、篮球短裤或美式工装裤走街头运动风也很出片"
+        },
+        "fabricAndWarmth": {
+          "material": "BOOM FIBER 䨻丝高强编织鞋面 + 全掌䨻（BOOM）轻弹中底 + 全掌异形碳纤维板 + HC LOC 蜂巢止滑大底",
+          "texture": "立体高强编织网纱 + 亮黑竖纹侧向 TPU 格栅",
+          "thickness": "适中",
+          "lining": "深浓缩咖啡棕泡棉鞋领内衬 + 后跟环扣提环",
+          "weightOrFill": "约 380g（男款单只）",
+          "tempRangeC": {
+            "min": 8,
+            "max": 28
+          },
+          "layeredTempRangeC": {
+            "min": 5,
+            "max": 28
+          },
+          "seasons": [
+            "春",
+            "夏",
+            "秋",
+            "冬"
+          ],
+          "windproof": false,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "低帮高包裹护踝 + 后跟黑织带配米白卡扣",
+          "closure": "系带（黑白斑点扁鞋带）",
+          "pockets": "无",
+          "highlights": [
+            "货号 ABAS051-14（BigFace Coffee 咖啡主题配色）",
+            "BOOM FIBER 䨻丝鞋面 + 全掌䨻 + 碳板旗舰实战配置",
+            "标志性 AMG 竖纹侧向 TPU 稳定格栅",
+            "前掌奶油白鳄鱼齿上翻防侧翻包边",
+            "黑咖鞋身配奶油白大底，日常搭运动装很有层次"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "篮球实战",
+            "美式运动",
+            "街头机能",
+            "黑白撞色"
+          ],
+          "formality": "居家运动",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "兼具顶级篮球实战性能与运动街头张力；奶油米白大底与鞋标自带提亮过渡，搭配绿色阿迪达斯 Basketball 重磅卫衣、PUMA 连帽卫衣或运动速干套装非常有整体感。"
+        }
+      }
+    },
+    {
+      "id": "item_male_shoe05_keen",
+      "owner": "male",
+      "name": "KEEN Jasper 浅卡其麂皮紫鞋带山系户外鞋",
+      "category": "鞋子",
+      "color": "浅卡其/灰米沙色（Brindle）",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_shoe05_keen_jasper_1026259.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_shoe05_keen_jasper_1026259.jpg",
+      "productImageUrl": "https://www.keenfootwear.com/cdn/shop/files/dbcf9a70bbdaae43da66d18e685268e851f41774.jpg",
+      "llmSummary": "[鞋子/鞋履] KEEN Jasper（Brindle / Tillandsia Purple）；颜色:浅卡其/灰米沙色（Brindle）拼亮紫色攀岩鞋带与后跟提环 + 黑色橡胶包边大底(低饱和彩色)；版型衣长:偏修长包裹鞋楦（鞋带通长至鞋头可精细调节）/低帮；材质厚度:适中、环保认证头层反绒麂皮鞋面 + 透气织物内衬 + 软木混纺 PU 缓震鞋垫 + 耐磨无痕橡胶大底、透气网布织物内里（自带除臭处理）；温区:单穿5-26°C，叠穿0-26°C，防风；搭配:衣橱里山系氛围最强的一双鞋！浅卡其麂皮+亮紫鞋带自带高级撞色，与攀山鼠米沙长袖、阿迪绿色 Basketball 卫衣、凯乐石软壳、北面 1990 冲锋衣都能无缝联动，也是给黑色外套提供细节亮色的绝佳选择。。",
+      "specs": {
+        "brand": "KEEN",
+        "modelName": "Jasper（Brindle / Tillandsia Purple）",
+        "sku": "1026259",
+        "subCategory": "攀岩灵感山系麂皮休闲鞋",
+        "layerRole": "鞋履",
+        "color": {
+          "primary": "浅卡其/灰米沙色（Brindle）",
+          "secondary": "亮紫色攀岩鞋带与后跟提环 + 黑色橡胶包边大底",
+          "hex": "#BDB29C",
+          "tone": "低饱和彩色",
+          "pattern": "纯色麂皮拼撞色紫鞋带"
+        },
+        "fitAndLength": {
+          "fit": "偏修长包裹鞋楦（鞋带通长至鞋头可精细调节）",
+          "lengthType": "低帮",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "攀岩鞋通长系带+圆润黑色橡胶包头，复古山系感极强；183/143斤搭配宽松廓形工装裤、伞兵裤、军绿/卡其/牛仔阔腿裤极具日系 Urban Outdoor 味道"
+        },
+        "fabricAndWarmth": {
+          "material": "环保认证头层反绒麂皮鞋面 + 透气织物内衬 + 软木混纺 PU 缓震鞋垫 + 耐磨无痕橡胶大底",
+          "texture": "细腻哑光磨砂反绒麂皮 + 哑黑橡胶围条",
+          "thickness": "适中",
+          "lining": "透气网布织物内里（自带除臭处理）",
+          "weightOrFill": "约 395g（单只）",
+          "tempRangeC": {
+            "min": 5,
+            "max": 26
+          },
+          "layeredTempRangeC": {
+            "min": 0,
+            "max": 26
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": true,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "低帮包裹领口 + 紫色织带后跟提环",
+          "closure": "通长攀岩式系带（紫色圆绳鞋带）",
+          "pockets": "无",
+          "highlights": [
+            "货号 1026259（Brindle / Tillandsia Purple 山系经典配色）",
+            "攀岩鞋灵感通长系带结构，贴合度可精细微调",
+            "浅卡其麂皮配亮紫鞋带，低调中自带高级潮流亮色点缀",
+            "黑色全包胶防撞鞋头与后跟护片，耐脏耐造",
+            "Urban Outdoor / City Boy / 日系工装核心神鞋"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "山系户外",
+            "Urban Outdoor",
+            "City Boy",
+            "撞色点缀"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "衣橱里山系氛围最强的一双鞋！浅卡其麂皮+亮紫鞋带自带高级撞色，与攀山鼠米沙长袖、阿迪绿色 Basketball 卫衣、凯乐石软壳、北面 1990 冲锋衣都能无缝联动，也是给黑色外套提供细节亮色的绝佳选择。"
+        }
+      }
+    },
+    {
+      "id": "item_male_shoe06_samba",
+      "owner": "male",
+      "name": "adidas Originals Samba OG 黑白经典生胶底德训板鞋",
+      "category": "鞋子",
+      "color": "核心黑",
+      "season": "春/夏/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_shoe06_adidas_samba_b75807.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_shoe06_adidas_samba_b75807.jpg",
+      "productImageUrl": "https://image.rakuten.co.jp/ltd-online/cabinet/cabinet46/b75807_1.jpg",
+      "llmSummary": "[鞋子/鞋履] adidas Originals 阿迪达斯三叶草 Samba OG（Core Black / Cloud White / Gum）；颜色:核心黑拼云白锯齿三条纹与后跟 + 焦糖生胶底 + 烫金 SAMBA + 蓝鞋舌标(深暗中性)；版型衣长:修长偏窄鞋楦（经典室内足球德训楦型）/低帮；材质厚度:适中、全粒面柔软牛皮革鞋面 + 黑色绒面革 T 字鞋头 + 合成革内衬 + 焦糖色生胶橡胶大底、顺滑合成革内里（不易捂脚、耐穿成型）；温区:单穿5-28°C，叠穿0-28°C，防风；搭配:整个鞋柜最百搭、最显气质的万能鞋款！配垂感直筒西裤+FILA 藏青卫衣/攀山鼠米沙长袖走 Clean Fit，或配牛仔裤+阿迪 F1 半拉链/北面冲锋衣走轻街头都极佳；薄底长走偏硬，暴走天优先换 ASICS。。",
+      "specs": {
+        "brand": "adidas Originals 阿迪达斯三叶草",
+        "modelName": "Samba OG（Core Black / Cloud White / Gum）",
+        "sku": "B75807",
+        "subCategory": "复古低帮薄底德训板鞋",
+        "layerRole": "鞋履",
+        "color": {
+          "primary": "核心黑",
+          "secondary": "云白锯齿三条纹与后跟 + 焦糖生胶底 + 烫金 SAMBA + 蓝鞋舌标",
+          "hex": "#1A1A1A",
+          "tone": "深暗中性",
+          "pattern": "经典黑白撞色三条纹"
+        },
+        "fitAndLength": {
+          "fit": "修长偏窄鞋楦（经典室内足球德训楦型）",
+          "lengthType": "低帮",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "极致利落的超薄低帮贴地轮廓，能完美压住阔腿西裤、微喇牛仔裤、直筒卡其裤的裤脚堆叠，让 183/143斤身材显得修长利落，Clean Fit 与轻通勤通杀"
+        },
+        "fabricAndWarmth": {
+          "material": "全粒面柔软牛皮革鞋面 + 黑色绒面革 T 字鞋头 + 合成革内衬 + 焦糖色生胶橡胶大底",
+          "texture": "微光泽细腻粒面皮拼接哑光黑色翻毛皮鞋头",
+          "thickness": "适中",
+          "lining": "顺滑合成革内里（不易捂脚、耐穿成型）",
+          "weightOrFill": "约 340g（男款单只）",
+          "tempRangeC": {
+            "min": 5,
+            "max": 28
+          },
+          "layeredTempRangeC": {
+            "min": 0,
+            "max": 28
+          },
+          "seasons": [
+            "春",
+            "夏",
+            "秋",
+            "冬"
+          ],
+          "windproof": true,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "经典低帮平直鞋领 + 白色后跟拼接",
+          "closure": "系带",
+          "pockets": "无",
+          "highlights": [
+            "货号 B75807（三叶草常青旗舰款 Samba OG 黑白生胶底）",
+            "经典 T-Toe 翻毛皮防撞鞋头 + 锯齿状白色三条纹",
+            "侧身烫金 SAMBA 标志 + 经典蓝色三叶草鞋舌标",
+            "深焦糖色生胶橡胶大底，复古韵味拉满",
+            "四季全能，日常休闲到轻通勤半正式无缝切换"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "复古德训",
+            "Clean Fit",
+            "轻通勤",
+            "四季百搭"
+          ],
+          "formality": "轻通勤",
+          "isBlackOuter": false,
+          "isBrightAccent": false,
+          "pairingNotes": "整个鞋柜最百搭、最显气质的万能鞋款！配垂感直筒西裤+FILA 藏青卫衣/攀山鼠米沙长袖走 Clean Fit，或配牛仔裤+阿迪 F1 半拉链/北面冲锋衣走轻街头都极佳；薄底长走偏硬，暴走天优先换 ASICS。"
+        }
+      }
+    },
+    {
+      "id": "item_male_shoe07_dunk",
+      "owner": "male",
+      "name": "Sean Cliver × Nike SB Dunk Low Pro 冰蓝雪花金勾滑板鞋",
+      "category": "鞋子",
+      "color": "冰浅蓝/纯白",
+      "season": "春/秋/冬",
+      "intakeStatus": "confirmed",
+      "verifiedByUser": true,
+      "wearCount": 0,
+      "lastWornAt": null,
+      "imageSource": "official_product",
+      "flatlayRepoPath": "data/images/flatlays/official_shoe07_nike_sb_dunk_cliver.jpg",
+      "flatlayRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/flatlays/official_shoe07_nike_sb_dunk_cliver.jpg",
+      "productImageUrl": "https://static.nike.com/a/images/w_1280,c_limit,q_auto,f_auto/545eba57-6d65-4ae6-bd41-266bbced7d56/nikesb-low-x-holiday-special-skate-partner-x-sb-dunk-low-dc9936-100.jpg",
+      "llmSummary": "[鞋子/鞋履] Nike SB 耐克（× Sean Cliver 联名） SB Dunk Low Pro 'Holiday Special'（冰蓝雪花金勾）；颜色:冰浅蓝/纯白拼金属金色 Swoosh 与中底金线 + 金粉半透明水晶底（实物氧化偏绿）+ 银灰鞋带(低饱和彩色)；版型衣长:SB 厚鞋舌包裹鞋楦（鞋领与鞋舌填充饱满）/低帮；材质厚度:偏厚、白色荔枝纹皮革 + 冰蓝色翻毛麂皮框架 + 金属金色皮革 Swoosh + 冰蓝丝绒加厚内衬 + 后掌 Zoom Air 鞋垫 + 金粉水晶橡胶大底、奢华浅蓝天鹅绒加厚鞋领与厚鞋舌（秋冬保暖舒适）；温区:单穿2-24°C，叠穿-2-24°C，防风；搭配:颜值极高的浅色系王牌提亮鞋！冰蓝+纯白+金属金勾与始祖鸟 Beta LT 冰川蓝（Ether）呼应绝佳，搭配黑色外套（凯乐石黑软壳、Nike 黑羽绒马甲、阿迪黑防风衣）也能瞬间打破沉闷；丝绒厚内里夏天偏热，春秋冬季最宜。。",
+      "specs": {
+        "brand": "Nike SB 耐克（× Sean Cliver 联名）",
+        "modelName": "SB Dunk Low Pro 'Holiday Special'（冰蓝雪花金勾）",
+        "sku": "DC9936-100",
+        "subCategory": "联名厚鞋舌低帮复古滑板鞋",
+        "layerRole": "鞋履",
+        "color": {
+          "primary": "冰浅蓝/纯白",
+          "secondary": "金属金色 Swoosh 与中底金线 + 金粉半透明水晶底（实物氧化偏绿）+ 银灰鞋带",
+          "hex": "#B5CAD8",
+          "tone": "低饱和彩色",
+          "pattern": "白皮冰蓝麂皮撞色金勾"
+        },
+        "fitAndLength": {
+          "fit": "SB 厚鞋舌包裹鞋楦（鞋领与鞋舌填充饱满）",
+          "lengthType": "低帮",
+          "lengthCm": null,
+          "sizeTag": "",
+          "silhouetteNotes": "饱满复古面包鞋轮廓（厚鞋舌+宽鞋带+厚实橡胶大底），存在感极强；搭配宽松直筒牛仔裤、微阔卫裤或工装裤能完美撑起裤脚堆积感"
+        },
+        "fabricAndWarmth": {
+          "material": "白色荔枝纹皮革 + 冰蓝色翻毛麂皮框架 + 金属金色皮革 Swoosh + 冰蓝丝绒加厚内衬 + 后掌 Zoom Air 鞋垫 + 金粉水晶橡胶大底",
+          "texture": "细腻荔枝皮 + 柔软冰蓝麂皮 + 金属光泽金勾",
+          "thickness": "偏厚",
+          "lining": "奢华浅蓝天鹅绒加厚鞋领与厚鞋舌（秋冬保暖舒适）",
+          "weightOrFill": "约 440g（男款单只）",
+          "tempRangeC": {
+            "min": 2,
+            "max": 24
+          },
+          "layeredTempRangeC": {
+            "min": -2,
+            "max": 24
+          },
+          "seasons": [
+            "春",
+            "秋",
+            "冬"
+          ],
+          "windproof": true,
+          "waterResistant": false
+        },
+        "details": {
+          "collar": "SB 标志性加厚面包鞋舌 + 冰蓝丝绒内衬",
+          "closure": "系带（银灰光泽鞋带）",
+          "pockets": "无",
+          "highlights": [
+            "货号 DC9936-100（2020年 Sean Cliver 圣诞重磅联名）",
+            "白荔枝皮 + 冰蓝麂皮 + 金属金勾，色彩质感拉满",
+            "鞋头雪花状冲孔 + 中底金色车线细节",
+            "天鹅绒加厚内里，秋冬季上脚保暖包裹感极强",
+            "注：实物半透明金粉水晶底已自然氧化呈墨绿色，搭配效果自带复古感"
+          ]
+        },
+        "styling": {
+          "styleTags": [
+            "街头潮流",
+            "重磅联名",
+            "冰蓝提亮",
+            "复古板鞋"
+          ],
+          "formality": "日常休闲",
+          "isBlackOuter": false,
+          "isBrightAccent": true,
+          "pairingNotes": "颜值极高的浅色系王牌提亮鞋！冰蓝+纯白+金属金勾与始祖鸟 Beta LT 冰川蓝（Ether）呼应绝佳，搭配黑色外套（凯乐石黑软壳、Nike 黑羽绒马甲、阿迪黑防风衣）也能瞬间打破沉闷；丝绒厚内里夏天偏热，春秋冬季最宜。"
+        }
+      }
+    }
+  ]
+}

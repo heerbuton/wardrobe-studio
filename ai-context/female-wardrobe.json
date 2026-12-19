@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "2.0",
+  "exportType": "wardrobe_ai_context",
+  "owner": "female",
+  "repo": "heerbuton/wardrobe-studio",
+  "branch": "main",
+  "dataHash": "4a2968bb4137",
+  "lastUpdated": "2026-12-19T17:02:00+08:00",
+  "profile": {
+    "label": "女生",
+    "spaceName": "女生衣橱",
+    "gender": "女",
+    "heightCm": 170,
+    "weightJin": 100,
+    "weightKg": 50,
+    "bodyNotes": "170cm，100斤（50kg），高挑纤细匀称比例",
+    "defaultModelRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/models/default-female.jpg",
+    "defaultBackgroundRawUrl": "https://raw.githubusercontent.com/heerbuton/wardrobe-studio/main/data/images/backgrounds/default-glass-door.jpg"
+  },
+  "stats": {
+    "total": 0,
+    "confirmed": 0,
+    "awaitingConfirm": 0,
+    "byCategory": {
+      "外套": 0,
+      "上衣": 0,
+      "下装": 0,
+      "鞋子": 0
+    }
+  },
+  "rules": [
+    {
+      "id": "rule_f_01",
+      "title": "按温度直接配好一整套",
+      "content": "问「今天 X 度穿什么」时，直接从衣柜挑好一整套搭配，不要让我自己选。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_f_02",
+      "title": "内搭轮换穿着",
+      "content": "内搭轮换着用，不要每套都用同一件白打底。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_f_03",
+      "title": "黑外套内不叠双灰，留一处亮色",
+      "content": "黑外套里面不要叠两层灰，要留一处亮色。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_f_04",
+      "title": "每件衣物严格核对平铺图",
+      "content": "每件衣服的颜色版型拿它的平铺图对，不要凭印象画。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_f_05",
+      "title": "缺件透明记录，绝不虚构拥有",
+      "content": "缺的配饰（帽子、围巾、鞋、包）可以直接配进效果图里，但要明确告诉我缺什么、记进缺口清单，绝不把我没有的衣服说成我有的。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_f_06",
+      "title": "每次纠正自动提炼为新规则",
+      "content": "我纠正你的每一次，都提炼成一条规则记住，以后自动遵守。",
+      "source": "初始设定"
+    },
+    {
+      "id": "rule_f_07",
+      "title": "标准商品图优先找官图，找不到再生图",
+      "content": "录入衣服转标准白底商品图时，必须先按品牌/款号联网检索是否有官方标准白底商品图；只有实在找不到合适官方商品图时，才调用 AI 生图生成白底平铺图。",
+      "source": "纠偏沉淀"
+    },
+    {
+      "id": "rule_f_08",
+      "title": "入库核对必查肉眼真色与背面图案",
+      "content": "室内灯光或彩色床单容易让浅色衣物产生色偏，且单张正面照看不到后背大印花；检索和核对时必须主动提醒确认衣物肉眼真实颜色及背面图案细节。",
+      "source": "纠偏沉淀"
+    },
+    {
+      "id": "rule_f_09",
+      "title": "统一使用外接豆包 Seedream API 生图",
+      "content": "衣橱项目所有需要 AI 生图的环节（找不到官图时的白底平铺图兜底、麻布单品拼图、模特上身效果图）统一调用用户外接的火山方舟 Doubao Seedream API（模型 doubao-seedream-5-5-261028），默认关闭水印（watermark: false）。",
+      "source": "用户指定"
+    }
+  ],
+  "gaps": [],
+  "outfits": [],
+  "inspirations": [],
+  "items": []
+}

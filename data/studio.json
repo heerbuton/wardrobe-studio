@@ -1,0 +1,72 @@
+{
+  "activePerson": "male",
+  "models": {
+    "female": {
+      "id": "female",
+      "label": "女生",
+      "spaceName": "女生衣橱",
+      "gender": "女",
+      "mode": "default",
+      "heightCm": 170,
+      "weightJin": 100,
+      "weightKg": 50,
+      "bodyNotes": "170cm，100斤（50kg），高挑纤细匀称比例",
+      "defaultModelImage": "/media/models/default-female.jpg",
+      "personalCards": {
+        "front": null,
+        "side": null,
+        "back": null,
+        "face": null
+      },
+      "background": {
+        "activeId": "bg_female_default",
+        "items": [
+          {
+            "id": "bg_female_default",
+            "name": "默认背景 · 家居玻璃门",
+            "image": "/media/backgrounds/default-glass-door.jpg",
+            "isDefault": true,
+            "createdAt": "2026-12-19T12:47:00+08:00"
+          }
+        ]
+      }
+    },
+    "male": {
+      "id": "male",
+      "label": "男生",
+      "spaceName": "男生衣橱",
+      "gender": "男",
+      "mode": "default",
+      "heightCm": 183,
+      "weightJin": 143,
+      "weightKg": 71.5,
+      "bodyNotes": "183cm，143斤（71.5kg），高挑偏瘦挺拔比例",
+      "defaultModelImage": "/media/models/default-male.jpg",
+      "personalCards": {
+        "front": null,
+        "side": null,
+        "back": null,
+        "face": null
+      },
+      "background": {
+        "activeId": "bg_male_default",
+        "items": [
+          {
+            "id": "bg_male_default",
+            "name": "默认背景 · 家居玻璃门",
+            "image": "/media/backgrounds/default-glass-door.jpg",
+            "isDefault": true,
+            "createdAt": "2026-12-19T12:47:00+08:00"
+          }
+        ]
+      }
+    }
+  },
+  "consistencyPrompt": "换上本人模特卡照片（正面/侧面/背面全身+脸部特写）后，所有上身图都严格锁定对应本人的脸和身材比例，只换衣服和姿势，不换人。",
+  "imageSpecs": {
+    "engine": "火山方舟 Doubao Seedream 5.5（模型 doubao-seedream-5-5-261028，默认 2K、无水印 watermark: false，支持单图/多图参考生图，本地配置存于 data/image_api.json）",
+    "flatlay": "【优先找官图】先按品牌/款号检索官方标准白底纯衣服商品图；实在找不到合适官图时，调用外接 Doubao Seedream 5.5 图生图按平铺标准生成：柔和纯白底、衣服完整平整地摆正、保留原来的颜色版型和细节、轻微褶皱保留、面料哑光不要反光、不要水印不要文字。",
+    "lookbookCover": "麻布背景的单品展示图：单品放得大、铺满画面、左边外套和裤子、右边内搭鞋帽围巾，不要文字不要模特（调用外接 Doubao Seedream 5.5 多图参考合成）。",
+    "modelTryon": "默认使用家居玻璃门背景与对应人物默认形象（女生 170cm/100斤、男生 183cm/143斤）；上传本人模特卡后全部切换为本人脸型与身材比例，只换衣服和姿势，不换人；所有单品严格对照对应衣柜平铺图的颜色与版型（调用外接 Doubao Seedream 5.5 多图参考合成）。"
+  }
+}

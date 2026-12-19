@@ -1,0 +1,51 @@
+# ==========================================
+# 安全与密钥隔离（严禁上传 GitHub）
+# ==========================================
+data/image_api.json
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.secret
+*.tmp
+
+# ==========================================
+# 个人隐私照片隔离（公开仓库绝不上传）
+# ==========================================
+# 用户随手拍原图（可能包含卧室环境、私人证件、桌面纸张）
+data/images/originals/
+
+# 个人脸部与全身模特卡（仅保留默认虚拟模特）
+data/images/models/*
+!data/images/models/default-male.jpg
+!data/images/models/default-female.jpg
+
+# 用户自家实拍背景（仅保留默认家居玻璃门背景）
+data/images/backgrounds/*
+!data/images/backgrounds/default-glass-door.jpg
+
+# 个人试穿效果图与灵感截图默认仅本地保存
+data/images/outfits/*
+!data/images/outfits/.gitkeep
+data/images/inspirations/*
+!data/images/inspirations/.gitkeep
+
+# ==========================================
+# 已替换废弃的旧平铺图（未在 wardrobe.json 中引用）
+# ==========================================
+data/images/flatlays/flatlay_01_adidas_f1.jpg
+data/images/flatlays/flatlay_02_tnf_3in1.jpg
+data/images/flatlays/flatlay_04_nike_vest.jpg
+data/images/flatlays/flatlay_07_kailas_m8.jpg
+data/images/flatlays/flatlay_08_arcteryx_beta.jpg
+data/images/flatlays/flatlay_11_adidas_oatmeal.jpg
+
+# ==========================================
+# 系统与编辑器杂项
+# ==========================================
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

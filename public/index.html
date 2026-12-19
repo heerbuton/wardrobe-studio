@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>私人衣橱 · 本地穿搭空间</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css?v=20261219d" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="topline">
+        <h1 class="wordmark"><img src="/mark.svg" alt="" width="34" height="34" />私人衣橱</h1>
+        <nav class="site-nav" aria-label="主导航">
+          <button class="nav-item" data-view="wardrobe" type="button" aria-controls="view-wardrobe">我的衣柜</button>
+          <button class="nav-item" data-view="lookbook" type="button" aria-controls="view-lookbook">穿搭图鉴</button>
+          <button class="nav-item" data-view="inspirations" type="button" aria-controls="view-inspirations">穿搭灵感</button>
+          <button class="nav-item" data-view="studio" type="button" aria-controls="view-studio">模特与背景</button>
+          <button class="nav-item" data-view="rules" type="button" aria-controls="view-rules">规则与缺口</button>
+        </nav>
+        <div class="account-tools">
+          <label class="search-field site-search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#search"/></svg>
+            <input type="search" id="wardrobe-search" placeholder="搜索衣柜" aria-label="搜索名称、品牌、颜色或材质" aria-keyshortcuts="/" />
+            <kbd>/</kbd>
+          </label>
+          <details class="menu space-switcher" name="tools">
+            <summary id="space-choice" aria-label="切换空间与导出数据">
+              <span class="avatar" id="space-avatar"></span>
+              <span id="space-title">我的空间</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#angle"/></svg>
+            </summary>
+            <div class="menu-body space-menu">
+              <button class="space-tab" data-space="male" type="button">
+                <span class="avatar male"></span>
+                <span class="profile-copy"><strong>男生空间</strong><span id="tab-spec-male"></span></span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#check"/></svg>
+              </button>
+              <button class="space-tab" data-space="female" type="button">
+                <span class="avatar female"></span>
+                <span class="profile-copy"><strong>女生空间</strong><span id="tab-spec-female"></span></span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#check"/></svg>
+              </button>
+              <div id="rail-studio-summary"></div>
+              <button class="export-action" id="btn-open-export" type="button" data-close-menu>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#export"/></svg>导出衣橱数据
+              </button>
+              <div class="sync-state" role="status">
+                <span class="live-dot offline" id="sync-dot"></span>
+                <span id="sync-label">连接本地服务…</span>
+              </div>
+            </div>
+          </details>
+          <div class="add-actions">
+            <button class="btn btn-primary" id="btn-quick-pick" type="button" title="添加单品，也可直接拖入照片或按 Ctrl + V 粘贴"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#add"/></svg>添加单品<span id="queue-count" hidden></span></button>
+            <details class="menu add-menu" name="tools">
+              <summary aria-label="更多录入方式" title="连拍录入"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#angle"/></svg></summary>
+              <div class="menu-body">
+                <button id="btn-open-capture" type="button" data-close-menu><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#camera"/></svg>连拍录入</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="view active" id="view-wardrobe" aria-label="我的衣柜">
+        <p class="visually-hidden" id="wardrobe-live-summary" role="status">正在读取衣柜…</p>
+
+        <!-- Slim Contextual Attention Strip (only shown when items need research or confirmation) -->
+        <div class="attention-strip hidden" id="intake-pipeline-bar" role="status">
+          <div class="attention-left">
+            <span class="attention-dot" aria-hidden="true"></span>
+            <div class="attention-copy">
+              <strong id="step-confirm-title">待你核对确认：0 件</strong>
+              <span id="step-research-title">待检索识别：0 件</span>
+            </div>
+          </div>
+          <div class="attention-actions">
+            <button class="btn btn-ghost-sm hidden" id="btn-copy-research-prompt" type="button">复制检索指令</button>
+            <button class="btn btn-primary btn-sm hidden" id="btn-open-confirm-workbench" type="button">开始核对</button>
+          </div>
+        </div>
+
+        <div class="wardrobe-toolbar">
+          <div class="toolbar-primary-row">
+            <div class="categories" id="wardrobe-category-tabs" role="group" aria-label="单品分类">
+              <button class="category" data-cat="全部" type="button">全部<span data-cat-count="全部"></span></button>
+              <button class="category" data-cat="上衣" type="button">上衣<span data-cat-count="上衣"></span></button>
+              <button class="category" data-cat="下装" type="button">下装<span data-cat-count="下装"></span></button>
+              <button class="category" data-cat="外套" type="button">外套<span data-cat-count="外套"></span></button>
+              <button class="category" data-cat="鞋子" type="button">鞋子<span data-cat-count="鞋子"></span></button>
+            </div>
+            <div class="temperature" id="temp-filter-box">
+              <label class="temp-value">
+                气温
+                <input type="number" id="wardrobe-temp-input" min="-25" max="45" step="1" placeholder="不限" aria-label="气温（摄氏度）" />
+                <span>°C</span>
+              </label>
+              <div class="scale">
+                <div class="scale-marks" aria-hidden="true"></div>
+                <input type="range" min="-25" max="45" step="1" value="10" id="temp-range" aria-label="按气温挑选衣服" aria-valuetext="不限气温" />
+              </div>
+              <button class="reset-temp" id="btn-clear-temp" type="button" aria-label="清除气温" title="清除气温"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#close"/></svg></button>
+            </div>
+
+            <div class="collection-tools">
+              <details class="menu refine-menu" name="tools">
+                <summary id="btn-filter">筛选<span id="filter-count" hidden></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#angle"/></svg></summary>
+                <div class="menu-body">
+                  <div id="wardrobe-filters"></div>
+                  <div class="menu-footer">
+                    <button class="btn btn-ghost-sm" id="btn-clear-more" type="button">重置条件</button>
+                    <button class="btn btn-primary btn-sm" id="btn-show-results" data-close-menu type="button">查看结果</button>
+                  </div>
+                </div>
+              </details>
+
+              <label class="sort-field">
+                <select class="select-compact" id="wardrobe-sort" aria-label="排序方式">
+                  <option value="newest">最新录入</option>
+                  <option value="least_worn">穿得最少</option>
+                  <option value="temp_cold">由冷到暖</option>
+                  <option value="temp_warm">由暖到冷</option>
+                </select>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#angle"/></svg>
+              </label>
+              <div class="density-toggle" id="wardrobe-density-toggle" role="group" aria-label="视图密度">
+                <button class="density-btn" data-density="comfortable" type="button" aria-label="切换到大图" title="切换到大图"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#grid"/></svg></button>
+                <button class="density-btn" data-density="compact" type="button" aria-label="切换到紧凑视图" title="切换到紧凑视图"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#dense"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="results-bar hidden" id="results-bar">
+            <span id="result-summary"></span>
+            <div id="active-filters"></div>
+            <button class="text-action" id="btn-clear-filters" type="button">清空筛选</button>
+            <button class="text-action" id="btn-copy-outfit-prompt" type="button">复制穿搭提问</button>
+          </div>
+        </div>
+
+        <div class="wardrobe-grid" id="wardrobe-grid"></div>
+      </section>
+
+      <!-- View 2: 穿搭图鉴 -->
+      <section class="view" id="view-lookbook" aria-labelledby="title-lookbook">
+        <h2 class="visually-hidden" id="title-lookbook">穿搭图鉴</h2>
+        <header class="view-header" id="lookbook-tools">
+          <div class="empty-copy">
+            <h3>记录第一套穿搭</h3>
+            <p>上传一张平铺图或实穿照，再从衣柜里选出用到的单品。</p>
+          </div>
+          <div class="tabs-row" id="lookbook-source-tabs">
+            <button class="tab-chip active" data-source="all" type="button">全部搭配</button>
+            <button class="tab-chip" data-source="ai" type="button">搭配方案</button>
+            <button class="tab-chip" data-source="worn" type="button">穿过的</button>
+          </div>
+          <label class="search-field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#search"/></svg>
+            <input type="search" class="search-input" id="lookbook-search" placeholder="搜索温度、单品或搭配名称" aria-label="搜索穿搭" />
+          </label>
+          <button class="btn btn-primary" id="btn-open-outfit-modal" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#add"/></svg>记录穿搭</button>
+        </header>
+
+        <div class="lookbook-grid" id="lookbook-grid"></div>
+      </section>
+
+      <!-- View 3: 穿搭灵感 -->
+      <section class="view" id="view-inspirations" aria-labelledby="title-inspirations">
+        <h2 class="visually-hidden" id="title-inspirations">穿搭灵感</h2>
+        <header class="view-header" id="inspiration-tools">
+          <div class="empty-copy">
+            <h3>收藏第一张穿搭灵感</h3>
+            <p>把图片拖到这里，或按 Ctrl + V 粘贴截图。</p>
+          </div>
+          <span class="muted" id="insp-drop-label">拖入图片，或按 Ctrl + V 粘贴截图</span>
+          <button class="btn btn-primary" id="btn-upload-insp" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#add"/></svg>添加图片</button>
+          <input type="file" id="insp-file-input" accept="image/*" multiple hidden />
+        </header>
+
+        <div class="inspiration-masonry" id="inspiration-grid"></div>
+      </section>
+
+      <!-- View 4: 模特与背景 -->
+      <section class="view" id="view-studio" aria-labelledby="title-studio">
+        <h2 class="visually-hidden" id="title-studio">模特与背景</h2>
+        <div class="studio-block">
+          <div class="block-head">
+            <h3 class="block-title" id="studio-model-heading">模特卡与身材参数</h3>
+          </div>
+
+          <div class="model-editor" id="model-editor"></div>
+        </div>
+
+        <div class="studio-block">
+          <div class="block-head">
+            <div>
+              <h3 class="block-title">拍摄背景</h3>
+            </div>
+            <div>
+              <button class="btn btn-secondary" id="btn-upload-bg" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#upload"/></svg>添加背景</button>
+              <input type="file" id="bg-file-input" accept="image/*" hidden />
+            </div>
+          </div>
+
+          <div class="bg-grid" id="bg-grid"></div>
+        </div>
+      </section>
+
+      <!-- View 5: 规则与缺口 -->
+      <section class="view" id="view-rules" aria-labelledby="title-rules">
+        <h2 class="visually-hidden" id="title-rules">规则与缺口</h2>
+        <div class="rules-layout">
+          <div class="rules-column">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h3 class="block-title">搭配规则</h3>
+                <span class="muted" id="rules-enabled-count"></span>
+                <button class="text-action" type="button" aria-controls="add-rule-form" aria-expanded="false" data-add-form>添加规则</button>
+              </div>
+
+              <form class="inline-add-form" id="add-rule-form" hidden>
+                <input type="text" id="new-rule-title" aria-label="规则标题" placeholder="规则标题（选填）" />
+                <textarea id="new-rule-content" aria-label="搭配规则内容" rows="2" placeholder="例如，雨天避开麂皮鞋和浅色阔腿裤" required></textarea>
+                <div class="form-row-end">
+                  <button class="btn btn-primary btn-sm" type="submit">保存规则</button>
+                </div>
+              </form>
+              <div class="rules-list" id="rules-list"></div>
+            </div>
+          </div>
+
+          <div class="gaps-column">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h3 class="block-title">缺口清单</h3>
+                <div class="mini-tabs" id="gap-filter-tabs">
+                  <button class="mini-tab active" data-gap-filter="open" type="button">待补齐</button>
+                  <button class="mini-tab" data-gap-filter="acquired" type="button">已购入</button>
+                </div>
+                <button class="text-action" type="button" aria-controls="add-gap-form" aria-expanded="false" data-add-form>添加缺件</button>
+              </div>
+              <form class="inline-add-form" id="add-gap-form" hidden>
+                <div class="form-grid-2">
+                  <input type="text" id="new-gap-name" aria-label="缺件名称" placeholder="缺什么？如驼色围巾" required />
+                  <select id="new-gap-category" aria-label="缺件分类">
+                    <option value="围巾">围巾</option>
+                    <option value="帽子">帽子</option>
+                    <option value="鞋">鞋</option>
+                    <option value="包">包</option>
+                    <option value="其他配饰">其他配饰</option>
+                  </select>
+                </div>
+                <input type="text" id="new-gap-reason" aria-label="缺件备注" placeholder="备注或对应搭配（可选）" />
+                <div class="form-row-end">
+                  <button class="btn btn-primary btn-sm" type="submit">保存缺件</button>
+                </div>
+              </form>
+              <div class="gaps-list" id="gaps-list"></div>
+            </div>
+
+            <div class="panel-card specs-card">
+              <div class="panel-head">
+                <h3 class="block-title">生图设置</h3>
+                <button class="text-action" id="btn-toggle-image-api-form" aria-controls="image-api-form" aria-expanded="false" type="button">配置引擎</button>
+              </div>
+              <p id="engine-summary" class="muted"></p>
+
+              <form class="inline-add-form hidden" id="image-api-form">
+                <div class="form-grid-2">
+                  <label class="field">
+                    <span>生图模型 ID</span>
+                    <input type="text" id="img-api-model" placeholder="doubao-seedream-5-5-261028" />
+                  </label>
+                  <label class="field">
+                    <span>默认分辨率</span>
+                    <select id="img-api-size">
+                      <option value="2K">2K（推荐）</option>
+                      <option value="1K">1K</option>
+                      <option value="4K">4K</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field">
+                  <span>API 接口地址</span>
+                  <input type="url" id="img-api-endpoint" placeholder="https://ark.cn-beijing.volces.com/api/v3/images/generations" />
+                </label>
+                <label class="field">
+                  <span>更换 API Key（留空保持当前密钥不变）</span>
+                  <input type="password" id="img-api-key" placeholder="留空表示不修改当前已保存的密钥" autocomplete="off" />
+                </label>
+                <div class="check-row" style="justify-content:space-between;align-items:center;">
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="img-api-watermark" />
+                    <span>保留 AI 水印</span>
+                  </label>
+                  <div style="display:flex;gap:8px;">
+                    <button class="btn btn-ghost-sm" id="btn-cancel-image-api" type="button">取消</button>
+                    <button class="btn btn-primary btn-sm" type="submit">保存配置</button>
+                  </div>
+                </div>
+              </form>
+              <details class="image-standards">
+                <summary>查看图片要求</summary>
+                <dl class="specs-dl" id="image-specs-list"></dl>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal 1: Burst Capture & Batch Upload Studio -->
+  <dialog class="modal-backdrop" id="capture-modal" aria-labelledby="capture-modal-title">
+    <div class="modal-sheet modal-xl">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="capture-modal-title">连拍与批量录入 · 女生衣柜</h3>
+          <p class="modal-sub">品牌检索会先存为待识别，手动录入可直接入库。每张照片都能单独调整。</p>
+        </div>
+        <button class="icon-close" id="close-capture-modal" type="button" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="capture-toolbar">
+        <div class="mode-segment">
+          <button class="seg-btn active" data-capture-mode="camera" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#camera"/></svg>连拍</button>
+          <button class="seg-btn" data-capture-mode="files" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#photo"/></svg>本地照片</button>
+        </div>
+
+        <div class="capture-intake-pick">
+          <span>新照片默认</span>
+          <div class="mini-segment" id="capture-default-intake">
+            <button class="mini-seg active" data-intake-mode="brand_research" type="button" title="保存后可复制检索指令">品牌检索</button>
+            <button class="mini-seg" data-intake-mode="manual_direct" type="button" title="无需品牌或网图，直接点选厚度/版型/材质入库">手动录入</button>
+          </div>
+          <span class="meta-pill" id="capture-space-pill">女生衣柜</span>
+        </div>
+      </div>
+
+      <div class="capture-body">
+        <div class="capture-input-pane">
+          <div class="camera-stage" id="camera-panel">
+            <div class="viewfinder-box">
+              <video id="camera-video" autoplay playsinline muted></video>
+              <canvas id="camera-canvas" hidden></canvas>
+              <div class="viewfinder-guide" aria-hidden="true"></div>
+              <div class="shutter-flash" id="shutter-flash"></div>
+              <div class="camera-fallback hidden" id="camera-fallback">
+                <p id="camera-fallback-msg">未开启摄像头或当前电脑没有可用摄像头。</p>
+                <div class="fallback-actions">
+                  <button class="btn btn-secondary" id="btn-retry-camera" type="button">重试</button>
+                  <button class="btn btn-primary" id="btn-switch-to-files" type="button">改用本地照片</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="camera-controls">
+              <button class="btn btn-ghost-sm" id="btn-camera-mirror" type="button">镜像：关</button>
+              <button class="shutter-btn" id="btn-shutter" aria-label="连拍拍照" type="button" title="拍照（也可按空格键连拍）">
+                <span class="shutter-inner"></span>
+              </button>
+              <button class="btn btn-ghost-sm" id="btn-camera-switch" type="button">切换镜头</button>
+            </div>
+            <p class="camera-tip">按快门或空格键可连续拍摄，拍完直接移除拍错的照片。</p>
+          </div>
+
+          <div class="file-drop-panel hidden" id="files-panel">
+            <div class="upload-dropzone" id="wardrobe-dropzone">
+              <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <p class="drop-main">拖入照片，或粘贴图片</p>
+              <p class="drop-sub">支持多选 JPG、PNG、WebP</p>
+              <button class="btn btn-primary" id="btn-trigger-file-input" type="button">选择照片</button>
+              <input type="file" id="wardrobe-file-input" accept="image/*" multiple hidden />
+            </div>
+          </div>
+        </div>
+
+        <div class="staging-pane">
+          <div class="staging-head">
+            <h4>照片预览 <span class="count-badge" id="staging-count">0</span></h4>
+            <div class="staging-head-actions">
+              <button class="btn btn-ghost-sm" id="btn-add-more-files" type="button">＋ 追加照片</button>
+              <button class="btn btn-ghost-sm danger-text" id="btn-clear-staging" type="button">清空</button>
+            </div>
+          </div>
+
+          <div class="staging-empty" id="staging-empty">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#photo"/></svg>
+            <strong>还没有照片</strong>
+            <p class="muted">添加后可在这里调整分类、尺码和录入方式。</p>
+          </div>
+
+          <div class="staging-grid" id="staging-grid"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer capture-footer">
+        <div class="upload-progress-wrap">
+          <div class="progress-text-row">
+            <span id="upload-progress-label">准备就绪</span>
+            <span class="tabular" id="upload-progress-counter">0 / 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="upload-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="footer-buttons">
+          <button class="btn btn-secondary" id="btn-cancel-capture" type="button">关闭</button>
+          <button class="btn btn-primary" id="btn-start-upload" type="button" disabled>保存单品</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 2: Intake Spec Confirmation Workbench (Task 2) -->
+  <dialog class="modal-backdrop" id="confirm-modal" aria-labelledby="confirm-modal-title">
+    <div class="modal-sheet modal-xl">
+      <div class="modal-header confirm-header">
+        <div class="confirm-header-copy">
+          <h3 class="modal-title" id="confirm-modal-title">规格核对与结构化入库</h3>
+          <p class="modal-sub" id="confirm-modal-sub"></p>
+        </div>
+        <div class="confirm-header-nav">
+          <button class="btn btn-ghost-sm" id="btn-confirm-prev" type="button" title="上一件 (←)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#left"/></svg>上一件</button>
+          <span class="meta-pill tabular" id="confirm-counter">1 / 1</span>
+          <button class="btn btn-ghost-sm" id="btn-confirm-next" type="button" title="下一件 (→)">下一件<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#right"/></svg></button>
+          <button class="btn btn-secondary btn-sm" id="btn-confirm-all-batch" type="button">批量确认</button>
+          <button class="icon-close" id="close-confirm-modal" type="button" aria-label="关闭">&times;</button>
+        </div>
+      </div>
+
+      <div class="confirm-body" id="confirm-body"></div>
+
+      <div class="modal-footer confirm-footer">
+        <button class="btn btn-ghost-sm danger-text" id="btn-confirm-delete" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#trash"/></svg>删除单品</button>
+        <span class="keyboard-hint" id="confirm-shortcuts"></span>
+        <div class="footer-buttons">
+          <button class="btn btn-secondary" id="btn-cancel-edit" type="button">取消编辑</button>
+          <button class="btn btn-secondary" id="btn-confirm-save-draft" type="button">保存修改</button>
+          <button class="btn btn-primary" id="btn-confirm-approve" type="button">确认入库</button>
+          <button class="btn btn-primary" id="btn-edit-garment" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#edit"/></svg>编辑单品</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 3: Structured Wardrobe API Export Viewer (Task 3) -->
+  <dialog class="modal-backdrop" id="export-modal" aria-labelledby="export-modal-title">
+    <div class="modal-sheet modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="export-modal-title">结构化衣橱数据 · API 无图读取预览</h3>
+          <p class="modal-sub" id="export-api-endpoint">本地接口：GET http://127.0.0.1:4180/api/export/wardrobe-context?owner=male</p>
+        </div>
+        <button class="icon-close" id="close-export-modal" type="button" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="capture-toolbar">
+        <div class="mode-segment" id="export-mode-tabs">
+          <button class="seg-btn active" data-export-tab="prompt" type="button">纯文本</button>
+          <button class="seg-btn" data-export-tab="json" type="button">JSON 数据</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" id="btn-copy-export" type="button">复制内容</button>
+          <button class="btn btn-primary" id="btn-download-export" type="button">下载 JSON</button>
+        </div>
+      </div>
+
+      <div class="export-code-wrap">
+        <pre id="export-code-box"></pre>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 4: Create Outfit Card -->
+  <dialog class="modal-backdrop" id="outfit-modal" aria-labelledby="outfit-modal-title">
+    <form class="modal-sheet modal-lg" id="create-outfit-form">
+      <div class="modal-header">
+        <h3 class="modal-title" id="outfit-modal-title">记录穿搭</h3>
+        <button class="icon-close" id="close-outfit-modal" type="button" aria-label="关闭">&times;</button>
+      </div>
+      <div class="outfit-form-body">
+        <div class="outfit-fields">
+          <label class="field">
+            <span>搭配名称</span>
+            <input type="text" id="outfit-title" placeholder="例如，黑色大衣配酒红针织" />
+          </label>
+          <div class="form-grid-2">
+            <label class="field">
+              <span>适穿温度 *</span>
+              <input type="text" id="outfit-temp" placeholder="12°C 或 8–14°C" required />
+            </label>
+            <label class="field">
+              <span>来源</span>
+              <select id="outfit-source">
+                <option value="worn">穿过的</option>
+                <option value="ai">搭配方案</option>
+              </select>
+            </label>
+          </div>
+          <div class="field">
+            <span>穿搭图片（至少一张）</span>
+            <div class="form-grid-2">
+              <label class="outfit-upload">
+                <input type="file" id="outfit-linen-file" accept="image/*" />
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#photo"/></svg><span>单品平铺图</span>
+              </label>
+              <label class="outfit-upload">
+                <input type="file" id="outfit-tryon-file" accept="image/*" />
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#camera"/></svg><span>上身图或实穿照</span>
+              </label>
+            </div>
+          </div>
+          <label class="field">
+            <span>缺少的单品（自动记入缺口清单）</span>
+            <input type="text" id="outfit-missing" placeholder="用逗号分隔，如围巾，乐福鞋" />
+          </label>
+          <label class="field">
+            <span>搭配说明</span>
+            <textarea id="outfit-notes" rows="2" placeholder="记下配色、穿法或场合"></textarea>
+          </label>
+        </div>
+        <section class="outfit-picker">
+          <div class="panel-head">
+            <h4 class="block-title">关联衣柜单品</h4>
+            <span class="meta-pill" id="picked-count" role="status"></span>
+          </div>
+          <label class="search-field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#search"/></svg><input id="picker-search" type="search" aria-label="查找关联单品" placeholder="搜索名称、分类或品牌" /></label>
+          <div class="wardrobe-picker-chips" id="outfit-wardrobe-picker"></div>
+          <p class="muted" id="picker-empty" hidden>没有匹配的单品</p>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-outfit-modal" type="button">取消</button>
+        <button class="btn btn-primary" type="submit">保存到图鉴</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal 5: Lightbox -->
+  <dialog class="modal-backdrop" id="lightbox-modal" aria-label="图片预览">
+    <div class="lightbox-wrap">
+      <button class="lightbox-close" id="close-lightbox" type="button" aria-label="关闭">&times;</button>
+      <img id="lightbox-img" alt="预览大图" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <dialog class="modal-backdrop" id="decision-modal" aria-labelledby="decision-title" aria-describedby="decision-text">
+    <form method="dialog" class="modal-sheet decision-sheet">
+      <h3 class="modal-title" id="decision-title"></h3>
+      <p id="decision-text"></p>
+      <div class="footer-buttons">
+        <button type="submit" class="btn btn-secondary" value="cancel" autofocus>取消</button>
+        <button type="submit" class="btn" value="accept" id="decision-accept"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="/app.js?v=20261219d"></script>
+</body>
+</html>
