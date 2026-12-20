@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>私人衣橱 · 本地穿搭空间</title>
   <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/styles.css?v=20261219d" />
+  <link rel="stylesheet" href="/styles.css?v=20261220b" />
 </head>
 <body>
   <div class="app-shell">
@@ -26,9 +26,10 @@
             <kbd>/</kbd>
           </label>
           <details class="menu space-switcher" name="tools">
-            <summary id="space-choice" aria-label="切换空间与导出数据">
+            <summary id="space-choice" title="切换空间与导出数据">
               <span class="avatar" id="space-avatar"></span>
               <span id="space-title">我的空间</span>
+              <span class="visually-hidden">，切换空间与导出数据</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#angle"/></svg>
             </summary>
             <div class="menu-body space-menu">
@@ -66,7 +67,8 @@
     </header>
 
     <main class="workspace">
-      <section class="view active" id="view-wardrobe" aria-label="我的衣柜">
+      <section class="view active" id="view-wardrobe" aria-labelledby="title-wardrobe">
+        <h2 class="visually-hidden" id="title-wardrobe">我的衣柜</h2>
         <p class="visually-hidden" id="wardrobe-live-summary" role="status">正在读取衣柜…</p>
 
         <!-- Slim Contextual Attention Strip (only shown when items need research or confirmation) -->
@@ -118,15 +120,18 @@
                 </div>
               </details>
 
-              <label class="sort-field">
-                <select class="select-compact" id="wardrobe-sort" aria-label="排序方式">
-                  <option value="newest">最新录入</option>
-                  <option value="least_worn">穿得最少</option>
-                  <option value="temp_cold">由冷到暖</option>
-                  <option value="temp_warm">由暖到冷</option>
-                </select>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#angle"/></svg>
-              </label>
+              <details class="menu sort-menu" name="tools">
+                <summary id="wardrobe-sort" aria-label="排序方式">
+                  <span id="wardrobe-sort-label">最新录入</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#angle"/></svg>
+                </summary>
+                <div class="menu-body">
+                  <button class="sort-option active" type="button" data-sort="newest" aria-pressed="true" data-close-menu>最新录入<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#check"/></svg></button>
+                  <button class="sort-option" type="button" data-sort="least_worn" aria-pressed="false" data-close-menu>穿得最少<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#check"/></svg></button>
+                  <button class="sort-option" type="button" data-sort="temp_cold" aria-pressed="false" data-close-menu>由冷到暖<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#check"/></svg></button>
+                  <button class="sort-option" type="button" data-sort="temp_warm" aria-pressed="false" data-close-menu>由暖到冷<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#check"/></svg></button>
+                </div>
+              </details>
               <div class="density-toggle" id="wardrobe-density-toggle" role="group" aria-label="视图密度">
                 <button class="density-btn" data-density="comfortable" type="button" aria-label="切换到大图" title="切换到大图"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#grid"/></svg></button>
                 <button class="density-btn" data-density="compact" type="button" aria-label="切换到紧凑视图" title="切换到紧凑视图"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#dense"/></svg></button>
@@ -290,7 +295,7 @@
                   <span>更换 API Key（留空保持当前密钥不变）</span>
                   <input type="password" id="img-api-key" placeholder="留空表示不修改当前已保存的密钥" autocomplete="off" />
                 </label>
-                <div class="check-row" style="justify-content:space-between;align-items:center;">
+                <div class="check-row">
                   <label class="toggle-inline">
                     <input type="checkbox" id="img-api-watermark" />
                     <span>保留 AI 水印</span>
@@ -347,6 +352,7 @@
               <canvas id="camera-canvas" hidden></canvas>
               <div class="viewfinder-guide" aria-hidden="true"></div>
               <div class="shutter-flash" id="shutter-flash"></div>
+              <div class="camera-loading hidden" id="camera-loading" role="status">正在开启摄像头…</div>
               <div class="camera-fallback hidden" id="camera-fallback">
                 <p id="camera-fallback-msg">未开启摄像头或当前电脑没有可用摄像头。</p>
                 <div class="fallback-actions">
@@ -563,6 +569,6 @@
   <!-- Toast -->
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-  <script src="/app.js?v=20261219d"></script>
+  <script src="/app.js?v=20261220b"></script>
 </body>
 </html>

@@ -304,7 +304,7 @@ function renderOwnerMarkdown(payload) {
   lines.push('');
   lines.push(`- **仓库**: \`${payload.repo}\`（分支 \`${payload.branch}\`）`);
   lines.push(`- **数据指纹**: \`${payload.dataHash}\` | **最近数据更新时间**: \`${payload.lastUpdated}\``);
-  lines.push(`- **全量库存统计**: 共 **${stats.total}** 件（已核对确认 ${stats.confirmed} 件）—— 外套 **${stats.byCategory['外套']}** 件 / 上衣 **${stats.byCategory['上衣']}** 件 / 下装 **${stats.byCategory['下装']}** 件 / 鞋子 **${stats.byCategory['鞋子']}** 件`);
+  lines.push(`- **全量库存统计**: 共 **${stats.total}** 件（已核对确认 ${stats.confirmed} 件）—— 外套 **${stats.byCategory['外套']}** 件 / 上衣 **${stats.byCategory['上衣']}** 件 / 下装 **${stats.byCategory['下装']}** 件 / 鞋子 **${stats.byCategory['鞋子']}** 双`);
   lines.push('');
 
   // 1. Profile
@@ -327,7 +327,7 @@ function renderOwnerMarkdown(payload) {
   lines.push('### 外部 AI 硬性约束（每次搭配必守）');
   lines.push('1. **零幻觉库存原则**：只能从下方「衣橱单品清单」中挑选已有衣物；如需建议补充衣柜里没有的配饰（如帽子、围巾、包、袜子等），必须单独标注为「【缺口建议】」，绝不能把未拥有的单品说成已拥有。');
   lines.push('2. **直接成套交付**：当用户问「今天 X 度穿什么」或指定场景时，直接给出一整套完整方案（外套 / 内搭中层 / 下装 / 鞋子 + 穿法细节 + 温区与色彩理由），不要反问让用户自己选。');
-  lines.push('3. **精准对标结构化参数**：严格对照每件单品的 `单穿温区`、`叠穿温区`、`厚度`、`防风/防水`、`黑外套标记`、`亮色提亮标记` 和 `平铺图`，不凭品牌印象猜测。');
+  lines.push('3. **精准对标结构化参数**：服装看单穿和叠穿温区，鞋履看适穿温度和跨季温区。逐件核对厚度、防风防水、黑外套标记、亮色提亮标记和平铺图，不凭品牌印象猜测。');
   lines.push('4. **输出规范**：每件推荐单品请写明「单品名称 + ID」，方便用户快速定位衣柜实物；如支持显示图片，可引用单品对应的标准白底商品图直链。');
   lines.push('');
   lines.push('### 本空间已启用的个人规则');
@@ -349,14 +349,15 @@ function renderOwnerMarkdown(payload) {
   } else {
     for (const cat of CATEGORY_ORDER) {
       const group = items.filter((it) => it.category === cat);
-      lines.push(`### ${cat}（${group.length} 件）`);
+      lines.push(`### ${cat}（${group.length} ${cat === '鞋子' ? '双' : '件'}）`);
       lines.push('');
       if (group.length === 0) {
         lines.push(`- 暂无${cat}记录。`);
         lines.push('');
         continue;
       }
-      lines.push('| # | ID | 单品名称 | 品牌 / 货号 | 主色 / 色调 | 厚度 / 尺码 | 单穿 / 叠穿温区 | 关键属性 |');
+      const tempHeading = cat === '鞋子' ? '适穿温度 / 跨季温区' : '单穿 / 叠穿温区';
+      lines.push(`| # | ID | 单品名称 | 品牌 / 货号 | 主色 / 色调 | 厚度 / 尺码 | ${tempHeading} | 关键属性 |`);
       lines.push('|---|---|---|---|---|---|---|---|');
       group.forEach((it, idx) => {
         const sp = it.specs;
@@ -388,7 +389,8 @@ function renderOwnerMarkdown(payload) {
     for (const cat of CATEGORY_ORDER) {
       const group = items.filter((it) => it.category === cat);
       if (group.length === 0) continue;
-      lines.push(`### ${cat}档案（${group.length} 件）`);
+      const shoes = cat === '鞋子';
+      lines.push(`### ${cat}档案（${group.length} ${shoes ? '双' : '件'}）`);
       lines.push('');
       group.forEach((it, idx) => {
         const sp = it.specs;
@@ -405,7 +407,7 @@ function renderOwnerMarkdown(payload) {
           lines.push(`- **上身廓形**: ${fl.silhouetteNotes}`);
         }
         lines.push(`- **材质与保暖**: 厚度=${fw.thickness || '—'}；材质=${fw.material || '—'}；质感=${fw.texture || '—'}；内衬=${fw.lining || '—'}；克重/填充=${fw.weightOrFill || '—'}`);
-        lines.push(`- **温区与功能**: 单穿 ${formatTempRange(fw.tempRangeC)} | 叠穿 ${formatTempRange(fw.layeredTempRangeC)} | 季节=${(fw.seasons && fw.seasons.length ? fw.seasons.join('/') : it.season) || '—'} | 防风=${boolLabel(fw.windproof)} | 防水/防泼水=${boolLabel(fw.waterResistant)}`);
+        lines.push(`- **温区与功能**: ${shoes ? '适穿温度' : '单穿'} ${formatTempRange(fw.tempRangeC)} | ${shoes ? '跨季温区' : '叠穿'} ${formatTempRange(fw.layeredTempRangeC)} | 季节=${(fw.seasons && fw.seasons.length ? fw.seasons.join('/') : it.season) || '—'} | 防风=${boolLabel(fw.windproof)} | 防水/防泼水=${boolLabel(fw.waterResistant)}`);
         const detailParts = [
           dt.collar ? `领型/鞋口：${dt.collar}` : '',
           dt.closure ? `门襟/开合：${dt.closure}` : '',

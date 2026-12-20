@@ -116,15 +116,15 @@
     const stack = $('#toast-stack');
     const target = $('dialog[open]#lightbox-modal') || $('dialog[open]') || document.body;
     if (stack.parentElement !== target) target.append(stack);
-    if (stack.children.length >= 3) stack.firstElementChild.remove();
+    if (stack.lastElementChild?.textContent === message) stack.lastElementChild.remove();
+    if (stack.children.length >= 2) stack.firstElementChild.remove();
     const el = document.createElement('div');
     el.className = `toast ${type === 'error' ? 'error' : ''}`;
     el.textContent = message;
     stack.appendChild(el);
     setTimeout(() => {
-      el.style.opacity = '0';
-      el.style.transition = 'opacity 220ms ease';
-      setTimeout(() => el.remove(), 240);
+      el.classList.add('is-leaving');
+      setTimeout(() => el.remove(), 180);
     }, 3000);
   }
 
@@ -190,13 +190,17 @@
     return '上衣';
   }
 
+  function temperatureLabels(category) {
+    return category === '鞋子' ? ['适穿温度', '跨季温区'] : ['单穿温度', '叠穿温度'];
+  }
+
   function formatTempTag(item, layered = false) {
     const fw = item.specs?.fabricAndWarmth;
     const range = layered ? fw?.layeredTempRangeC : fw?.tempRangeC;
     if (!range) return '';
     const { min, max } = range;
     if (min === null || min === undefined || max === null || max === undefined) return '';
-    return `${min}–${max}°C`;
+    return min < 0 ? `${min} 至 ${max}°C` : `${min}–${max}°C`;
   }
 
   function getTempFitStatus(item, tempC) {
@@ -204,19 +208,17 @@
     const fw = item.specs?.fabricAndWarmth || {};
     const solo = fw.tempRangeC;
     if (solo && solo.min !== null && solo.min !== undefined && solo.max !== null && solo.max !== undefined) {
-      if (tempC >= Number(solo.min) && tempC <= Number(solo.max)) return 'solo';
+      if (tempC >= Number(solo.min) && tempC <= Number(solo.max)) return item.category === '鞋子' ? 'regular' : 'solo';
     }
     const layered = fw.layeredTempRangeC;
     if (layered && layered.min !== null && layered.min !== undefined && layered.max !== null && layered.max !== undefined) {
-      if (tempC >= Number(layered.min) && tempC <= Number(layered.max)) return 'layered';
+      if (tempC >= Number(layered.min) && tempC <= Number(layered.max)) return item.category === '鞋子' ? 'crossSeason' : 'layered';
     }
     return null;
   }
 
-  function resolveColorHex(item) {
-    const rawHex = String(item.specs?.color?.hex || '').trim();
-    if (/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(rawHex)) return rawHex;
-    const name = String(item.specs?.color?.primary || item.color || '');
+  function resolveColorHexFromName(rawName) {
+    const name = String(rawName || '');
     if (name.includes('黑')) return '#1D1E20';
     if (name.includes('白') && (name.includes('米') || name.includes('奶') || name.includes('燕麦'))) return '#E7DFCE';
     if (name.includes('冰') || name.includes('蓝')) return '#D7E5EC';
@@ -228,6 +230,12 @@
     if (name.includes('棕') || name.includes('咖')) return '#7E5E47';
     if (name.includes('红') || name.includes('酒')) return '#8C3232';
     return '#D5D2CA';
+  }
+
+  function resolveColorHex(item) {
+    const rawHex = String(item.specs?.color?.hex || '').trim();
+    if (/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(rawHex)) return rawHex;
+    return resolveColorHexFromName(item.specs?.color?.primary || item.color || '');
   }
 
   /* ---------- Data Sync & SSE ---------- */
@@ -349,10 +357,18 @@
     $('#wardrobe-temp-input').value = '';
   }
 
+  const SORT_LABELS = {
+    newest: '最新录入',
+    least_worn: '穿得最少',
+    temp_cold: '由冷到暖',
+    temp_warm: '由暖到冷'
+  };
+
   const garmentNodes = new WeakMap();
 
   function renderWardrobe() {
     const scoped = state.wardrobe.filter((i) => belongsToSpace(i.owner));
+    $('.wardrobe-toolbar').classList.toggle('hidden', !scoped.length);
     const pendingResearch = scoped.filter(
       (i) => i.intakeStatus === 'pending_research' || i.imageSource === 'needs_ai_flatlay'
     );
@@ -432,13 +448,21 @@
     $('#filter-count').textContent = filters.length;
     $('.refine-menu').classList.toggle('has-value', filters.length > 0);
     $('#btn-clear-more').disabled = !filters.length;
-    $('#btn-show-results').textContent = `查看 ${list.length} 件`;
+    $('#btn-show-results').textContent = `查看 ${list.length} ${state.wardrobeCategory === '鞋子' ? '双' : '件'}`;
     $$('#wardrobe-filters [data-filter]').forEach((btn) => {
       setActive(btn, (state.filters[btn.dataset.filter] || '') === btn.value);
     });
-    const solo = hasTemp ? list.filter((i) => getTempFitStatus(i, state.wardrobeTempC) === 'solo').length : 0;
-    const result = hasTemp && list.length
-      ? `${list.length} 件适穿，${solo} 件可单穿，${list.length - solo} 件需叠穿` : `共 ${list.length} 件`;
+    let result = `共 ${list.length} ${state.wardrobeCategory === '鞋子' ? '双' : '件'}`;
+    if (hasTemp && list.length) {
+      const counts = { solo: 0, layered: 0, regular: 0, crossSeason: 0 };
+      for (const item of list) counts[getTempFitStatus(item, state.wardrobeTempC)]++;
+      result = [
+        counts.solo && `${counts.solo} 件可单穿`,
+        counts.layered && `${counts.layered} 件需叠穿`,
+        counts.regular && `${counts.regular} 双鞋适穿`,
+        counts.crossSeason && `${counts.crossSeason} 双鞋在跨季温区`
+      ].filter(Boolean).join('，');
+    }
     $('#wardrobe-live-summary').textContent = `${state.wardrobeCategory}，${result}`;
     $('#results-bar').classList.toggle('hidden', !hasTemp && !filters.length && !query);
     $('#result-summary').textContent = result;
@@ -447,6 +471,9 @@
         ${escHtml(value)}${icon('close')}
       </button>`).join('');
     $('#btn-copy-outfit-prompt').hidden = !hasTemp;
+
+    $('#wardrobe-sort-label').textContent = SORT_LABELS[state.wardrobeSort] || '最新录入';
+    $$('.sort-menu [data-sort]').forEach((btn) => setActive(btn, btn.dataset.sort === state.wardrobeSort));
 
     const grid = $('#wardrobe-grid');
     grid.classList.toggle('is-compact', state.wardrobeDensity === 'compact');
@@ -471,14 +498,15 @@
       return;
     }
     // Retain decoded photos while scrubbing through temperatures.
+    const fitLabels = { solo: '单穿', layered: '叠穿', regular: '适穿温度', crossSeason: '跨季温区' };
     const nodes = list.map((item) => {
       if (!garmentNodes.has(item)) garmentNodes.set(item, createGarmentNode(item));
       const node = garmentNodes.get(item);
       const fit = hasTemp && getTempFitStatus(item, state.wardrobeTempC);
       const caption = $('.temperature-caption', node);
-      const layered = fit === 'layered';
-      const text = (fit ? (layered ? '叠穿 ' : '单穿 ') : '') + formatTempTag(item, layered);
-      caption.classList.toggle('layered', layered);
+      const extended = fit === 'layered' || fit === 'crossSeason';
+      const text = (fit ? fitLabels[fit] + ' ' : '') + formatTempTag(item, extended);
+      caption.classList.toggle('extended', extended);
       if (caption.textContent !== text) caption.textContent = text;
       return node;
     });
@@ -521,36 +549,42 @@
     return node;
   }
 
-  // Keep the margin around light studio photos continuous with the photo's own backdrop.
+  // Match flatlay thumbnails to the gallery without modifying the full-size photos.
   function matchPhotoBackdrop(img) {
-    if (!img.matches('.garment-stage.is-flatlay img') || new URL(img.src).origin !== location.origin) return;
+    if (!img.matches('.garment-stage.is-flatlay img, .picker-chip img.is-flatlay') || new URL(img.src).origin !== location.origin) return;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 1;
     const ctx = canvas.getContext('2d');
     ctx.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
     const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
     const light = Math.max(r, g, b);
-    if (a === 255 && light > 205 && light < 248 && light - Math.min(r, g, b) < 18) {
-      img.parentElement.style.backgroundColor = `rgb(${r} ${g} ${b})`;
-      img.style.mixBlendMode = 'normal';
-    }
+    const dark = Math.min(r, g, b);
+    if (a !== 255 || light - dark > 16 || dark < 200 || dark >= 245) return;
+    // Match pale grey to the gallery white point. Limit contrast on darker studio shots.
+    img.style.filter = `contrast(${Math.min(1.16, (246 - 128) / (dark - 128))})`;
+    img.classList.toggle('studio-tone', dark < 225);
   }
 
   /* ---------- Intake Spec Confirmation & Structured Editor Workbench ---------- */
   function markConfirmDirty(dirty) {
     state.confirmDirty = dirty;
     $('#btn-confirm-save-draft').disabled = !dirty;
-    $('#confirm-shortcuts').textContent = dirty ? '有未保存的修改，切换单品时自动保存' : '← → 切换单品';
+    const action = $('#btn-confirm-approve').hidden ? '保存' : '确认入库';
+    const hint = dirty ? '切换时自动保存' : '← → 切换单品';
+    $('#confirm-shortcuts').textContent = state.confirmEditing ? `${hint}　Ctrl + Enter ${action}` : hint;
   }
 
   function garmentOverview(item) {
     const s = item.specs;
     const fit = s.fitAndLength;
     const fw = s.fabricAndWarmth;
-    const layer = fw.layeredTempRangeC;
+    const [regularTemp, extraTemp] = temperatureLabels(item.category);
     const color = s.color.primary || item.color;
+    const flags = [s.styling.isBlackOuter && '黑色外套，搭配时留亮色', s.styling.isBrightAccent && '具备提亮作用'].filter(Boolean);
     const row = (title, value) => !value ? '' : `<div><dt>${title}</dt><dd>${escHtml(value)}</dd></div>`;
-    const size = [fit.sizeTag, fit.lengthType, fit.lengthCm != null ? `${fit.lengthCm} cm` : ''].filter(Boolean);
+    const labels = getCategoryFieldLabels(item.category);
+    const shoes = item.category === '鞋子';
+    const length = fit.lengthCm != null ? `${fit.lengthCm} cm` : '';
     const features = [fw.windproof && '防风', fw.waterResistant && '防泼水', ...(s.styling.styleTags || [])].filter(Boolean);
     return `
       <div class="overview-col">
@@ -559,8 +593,8 @@
           <span>${escHtml((fw.seasons || []).join(' / '))}</span>
         </div>
         <div class="weather-pair">
-          <div><span>单穿温度</span><strong>${escHtml(formatTempTag(item) || '未设置')}</strong></div>
-          <div><span>叠穿温度</span><strong>${layer?.min != null && layer?.max != null ? escHtml(`${layer.min}–${layer.max}°C`) : '未设置'}</strong></div>
+          <div><span>${regularTemp}</span><strong>${escHtml(formatTempTag(item) || '未设置')}</strong></div>
+          <div><span>${extraTemp}</span><strong>${escHtml(formatTempTag(item, true) || '未设置')}</strong></div>
           <div><span>厚度</span><strong>${escHtml(fw.thickness || '未设置')}</strong></div>
         </div>
         ${features.length ? `<div class="chip-list">${features.map((v) => `<span class="item-chip">${escHtml(v)}</span>`).join('')}</div>` : ''}
@@ -573,12 +607,20 @@
           ${row('货号', s.sku)}
           ${row('分类', [item.category, s.subCategory, s.layerRole].filter(Boolean).join(' / '))}
           ${color ? `<div><dt>颜色</dt><dd><span class="color-swatch-dot" style="background:${resolveColorHex(item)}"></span>${escHtml(color)}</dd></div>` : ''}
-          ${row('尺码', size.join(' / '))}
-          ${row('版型', fit.fit)}
+          ${row('辅色 / 拼接', s.color.secondary)}
+          ${row('色调明暗', s.color.tone)}
+          ${row(shoes ? '鞋码' : '尺码', fit.sizeTag || '未填写')}
+          ${row(shoes ? labels.lenTypeLabel : item.category === '下装' ? '裤长' : '衣长',
+            shoes ? fit.lengthType : [fit.lengthType, length].filter(Boolean).join(' / '))}
+          ${shoes ? row('鞋底厚 / 内长', length) : ''}
+          ${row(labels.fitLabel, fit.fit)}
+          ${row(labels.collarLabel, s.details.collar)}
+          ${row('正式度', s.styling.formality)}
+          ${row('搭配标记', flags.join(' / ') || '无')}
           ${row('材质', fw.material)}
           ${row('内里', fw.lining)}
           ${row('重量', fw.weightOrFill)}
-          ${row('上身效果', fit.silhouetteNotes)}
+          ${row(shoes ? '上脚效果' : '上身效果', fit.silhouetteNotes)}
           ${row('备注', item.notes)}
         </dl>
         ${item.llmSummary ? `<details class="image-tools-drawer"><summary>导出摘要</summary>
@@ -611,7 +653,7 @@
         lenPh: '如：104',
         lenTypeLabel: '裤长类型',
         lenTypePh: '如：九分 / 常规及鞋面 / 拖地微堆',
-        fitLabel: '裤型版型',
+        fitLabel: '裤型',
         fitPh: '如：直筒微阔 / 束脚工装',
         silLabel: '上身比例与廓形特征',
         collarLabel: '腰头 / 裤脚细节'
@@ -621,7 +663,7 @@
       sec2Title: '尺码与版型',
       sizeLabel: '实际尺码标',
       sizePh: '如：L / XL / 180',
-      lenLabel: '衣长 / 裤长（cm）',
+      lenLabel: '衣长（cm）',
       lenPh: '如：72',
       lenTypeLabel: '衣长类型',
       lenTypePh: '如：常规盖臀上沿 / 短款',
@@ -655,6 +697,9 @@
     setPh('input[name="fit"]', L.fitPh);
     setTxt('[data-cat-label="silLabel"]', L.silLabel);
     setTxt('[data-cat-label="collarLabel"]', L.collarLabel);
+    const [regular, extra] = temperatureLabels(category);
+    setTxt('[data-cat-label="regularTemp"]', regular);
+    setTxt('[data-cat-label="extraTemp"]', extra);
   }
 
   function buildConfirmStageHtml(item) {
@@ -678,17 +723,17 @@
     if (viewMode === 'compare') {
       return `<div class="confirm-main-stage is-compare">
         <div class="compare-pane">
-          <img src="${escHtml(item.flatlayImage)}" alt="${escHtml(item.name)} 标准商品图" data-lightbox-src="${escHtml(item.flatlayImage)}" />
+          <img src="${escHtml(item.flatlayImage)}" alt="${escHtml(item.name)} 标准商品图" role="button" tabindex="0" data-lightbox-src="${escHtml(item.flatlayImage)}" />
           <span class="compare-label">${escHtml(imgSourceLabel)}</span>
         </div>
         <div class="compare-pane raw">
-          <img src="${escHtml(item.originalImage)}" alt="${escHtml(item.name)} 原始实拍图" data-lightbox-src="${escHtml(item.originalImage)}" />
+          <img src="${escHtml(item.originalImage)}" alt="${escHtml(item.name)} 原始实拍图" role="button" tabindex="0" data-lightbox-src="${escHtml(item.originalImage)}" />
           <span class="compare-label">原始实拍</span>
         </div>
       </div>`;
     }
     return `<div class="confirm-main-stage ${viewMode === 'flatlay' ? '' : 'is-raw'}">
-      <img src="${escHtml(imgSrc)}" alt="${escHtml(item.name)}" data-lightbox-src="${escHtml(imgSrc)}" />
+      <img src="${escHtml(imgSrc)}" alt="${escHtml(item.name)}" role="button" tabindex="0" data-lightbox-src="${escHtml(imgSrc)}" />
       <span class="stage-zoom-hint">点击查看大图</span>
     </div>`;
   }
@@ -735,9 +780,9 @@
       </div>
 
       <div class="mode-segment" style="width:100%;">
-        <button class="seg-btn ${viewMode === 'flatlay' ? 'active' : ''}" style="flex:1;" data-confirm-img="flatlay" ${hasFlatlay ? '' : 'disabled'} type="button">${hasFlatlay ? imgSourceLabel : '暂无商品图'}</button>
-        <button class="seg-btn ${viewMode === 'original' ? 'active' : ''}" style="flex:1;" data-confirm-img="original" ${hasOriginal ? '' : 'disabled'} type="button">原始实拍</button>
-        <button class="seg-btn ${viewMode === 'compare' ? 'active' : ''}" style="flex:1;" data-confirm-img="compare" ${canCompare ? '' : 'disabled'} type="button">并排对比</button>
+        <button class="seg-btn ${viewMode === 'flatlay' ? 'active' : ''}" style="flex:1;" data-confirm-img="flatlay" aria-pressed="${viewMode === 'flatlay'}" ${hasFlatlay ? '' : 'disabled'} type="button">${hasFlatlay ? imgSourceLabel : '暂无商品图'}</button>
+        <button class="seg-btn ${viewMode === 'original' ? 'active' : ''}" style="flex:1;" data-confirm-img="original" aria-pressed="${viewMode === 'original'}" ${hasOriginal ? '' : 'disabled'} type="button">原始实拍</button>
+        <button class="seg-btn ${viewMode === 'compare' ? 'active' : ''}" style="flex:1;" data-confirm-img="compare" aria-pressed="${viewMode === 'compare'}" ${canCompare ? '' : 'disabled'} type="button">并排对比</button>
       </div>
 
       <div class="wear-row">
@@ -788,13 +833,14 @@
         ? 'flatlay'
         : 'original';
     $$('#confirm-visual-col [data-confirm-img]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.confirmImg === activeView);
+      setActive(btn, btn.dataset.confirmImg === activeView);
     });
   }
 
   function refreshConfirmVisualColOnly(item) {
     const col = $('#confirm-visual-col');
-    if (!col || !item) return;
+    if (!col || !item || item.id !== state.confirmQueueIds[state.confirmIndex]) return;
+    state.confirmImageView = 'flatlay';
     col.innerHTML = buildConfirmVisualColInnerHtml(item);
   }
 
@@ -819,9 +865,9 @@
       return;
     }
 
+    $('#confirm-body').scrollTop = 0;
     const confirmed = item.intakeStatus === 'confirmed';
     state.confirmEditing = editing ?? !confirmed;
-    markConfirmDirty(false);
     const total = state.confirmQueueIds.length;
     $('#confirm-counter').textContent = `${state.confirmIndex + 1} / ${total}`;
     $('#btn-confirm-prev').disabled = state.confirmIndex <= 0;
@@ -841,6 +887,7 @@
     save.classList.toggle('btn-primary', confirmed);
     save.classList.toggle('btn-secondary', !confirmed);
     $('#btn-confirm-approve').hidden = confirmed || !state.confirmEditing;
+    markConfirmDirty(false);
 
     if (!state.confirmEditing) {
       $('#confirm-body').innerHTML = `
@@ -859,6 +906,7 @@
     const currentSeasons = Array.isArray(fw.seasons) ? fw.seasons : [];
     const currentSwatch = resolveColorHex(item);
     const L = getCategoryFieldLabels(item.category);
+    const [regularTemp, extraTemp] = temperatureLabels(item.category);
 
     $('#confirm-body').innerHTML = `
       <div class="confirm-visual-col" id="confirm-visual-col">
@@ -903,7 +951,7 @@
               <input type="text" name="subCategory" value="${escHtml(s.subCategory || '')}" placeholder="如：三层硬壳冲锋衣 / 慢跑鞋" />
             </label>
             <label class="field">
-              <span>穿搭层级（供叠穿判断）</span>
+              <span>穿搭层级</span>
               <select name="layerRole">
                 ${LAYER_ROLES.map((lr) => `<option value="${lr}" ${s.layerRole === lr ? 'selected' : ''}>${lr}</option>`).join('')}
               </select>
@@ -956,18 +1004,18 @@
               <span>厚度等级</span>
               <input type="hidden" name="thickness" value="${escHtml(fw.thickness || '适中')}" />
               <div class="chip-picker-row" data-thickness-chips>
-                ${THICKNESS_LIST.map((th) => `<button type="button" class="choice-chip ${(fw.thickness || '适中') === th ? 'active' : ''}" data-pick-thickness="${escHtml(th)}">${escHtml(th)}</button>`).join('')}
+                ${THICKNESS_LIST.map((th) => `<button type="button" class="choice-chip ${(fw.thickness || '适中') === th ? 'active' : ''}" aria-pressed="${(fw.thickness || '适中') === th}" data-pick-thickness="${escHtml(th)}">${escHtml(th)}</button>`).join('')}
               </div>
             </div>
             <label class="field">
-              <span>单穿温度（°C 最低 / 最高）</span>
+              <span><span data-cat-label="regularTemp">${regularTemp}</span>（°C 最低 / 最高）</span>
               <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;">
                 <input type="number" name="tempMin" value="${fw.tempRangeC?.min ?? ''}" placeholder="最低" />
                 <input type="number" name="tempMax" value="${fw.tempRangeC?.max ?? ''}" placeholder="最高" />
               </div>
             </label>
             <label class="field">
-              <span>叠穿温度（°C 最低 / 最高）</span>
+              <span><span data-cat-label="extraTemp">${extraTemp}</span>（°C 最低 / 最高）</span>
               <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;">
                 <input type="number" name="layerTempMin" value="${fw.layeredTempRangeC?.min ?? ''}" placeholder="最低" />
                 <input type="number" name="layerTempMax" value="${fw.layeredTempRangeC?.max ?? ''}" placeholder="最高" />
@@ -979,7 +1027,7 @@
               <span>适用季节（可多选）</span>
               <input type="hidden" name="seasons" value="${escHtml(currentSeasons.join('/'))}" />
               <div class="chip-picker-row" data-season-chips>
-                ${['春', '夏', '秋', '冬'].map((sn) => `<button type="button" class="choice-chip ${currentSeasons.includes(sn) ? 'active' : ''}" data-toggle-season="${sn}">${sn}</button>`).join('')}
+                ${['春', '夏', '秋', '冬'].map((sn) => `<button type="button" class="choice-chip ${currentSeasons.includes(sn) ? 'active' : ''}" aria-pressed="${currentSeasons.includes(sn)}" data-toggle-season="${sn}">${sn}</button>`).join('')}
               </div>
             </div>
             <label class="field">
@@ -1036,6 +1084,10 @@
             <span>搭配建议 / 禁忌</span>
             <textarea name="pairingNotes" rows="2">${escHtml(st.pairingNotes || '')}</textarea>
           </label>
+          <label class="field">
+            <span>备注（水洗标、采购信息等）</span>
+            <textarea name="notes" rows="2">${escHtml(item.notes || '')}</textarea>
+          </label>
         </div>
       </form>
     `;
@@ -1065,20 +1117,29 @@
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const currentItem = state.wardrobe.find((i) => i.id === state.confirmQueueIds[state.confirmIndex]);
+    const colorPrimary = String(fd.get('colorPrimary') || '').trim();
+    const prevPrimary = String(currentItem?.specs?.color?.primary || currentItem?.color || '').trim();
+    const colorPayload = {
+      primary: colorPrimary,
+      secondary: String(fd.get('colorSecondary') || '').trim(),
+      tone: String(fd.get('colorTone') || '深暗中性')
+    };
+    if (colorPrimary !== prevPrimary) {
+      colorPayload.hex = resolveColorHexFromName(colorPrimary);
+    }
+
     return {
       name: String(fd.get('name') || '').trim(),
       category: String(fd.get('category') || '上衣'),
+      notes: String(fd.get('notes') || '').trim(),
       specs: {
         brand: String(fd.get('brand') || '').trim(),
         modelName: String(fd.get('modelName') || '').trim(),
         sku: String(fd.get('sku') || '').trim(),
         subCategory: String(fd.get('subCategory') || '').trim(),
         layerRole: String(fd.get('layerRole') || '中层上衣'),
-        color: {
-          primary: String(fd.get('colorPrimary') || '').trim(),
-          secondary: String(fd.get('colorSecondary') || '').trim(),
-          tone: String(fd.get('colorTone') || '深暗中性')
-        },
+        color: colorPayload,
         fitAndLength: {
           sizeTag: String(fd.get('sizeTag') || '').trim(),
           lengthCm: numOrNull(fd.get('lengthCm')),
@@ -1289,8 +1350,8 @@
                 <button class="swipe-arrow prev" type="button" aria-label="上一张">${icon('left')}</button>
                 <button class="swipe-arrow next" type="button" aria-label="下一张">${icon('right')}</button>
                 <div class="swipe-indicator-bar">
-                  <button class="slide-tab active" data-goto="0" type="button">单品平铺</button>
-                  <button class="slide-tab" data-goto="1" type="button">上身效果</button>
+                  <button class="slide-tab active" aria-pressed="true" data-goto="0" type="button">单品平铺</button>
+                  <button class="slide-tab" aria-pressed="false" data-goto="1" type="button">上身效果</button>
                 </div>` : ''}
             </div>
 
@@ -1324,7 +1385,7 @@
     const track = $('.swipe-track', frame);
     track.style.transform = `translateX(-${clamped * 50}%)`;
     $$('.slide-tab', frame).forEach((btn) => {
-      btn.classList.toggle('active', Number(btn.dataset.goto) === clamped);
+      setActive(btn, Number(btn.dataset.goto) === clamped);
     });
   }
 
@@ -1335,12 +1396,14 @@
         if (img) openLightbox(img.src, img.alt);
       };
       $('.lookbook-zoom', frame)?.addEventListener('click', zoom);
-      frame.addEventListener('dblclick', (e) => {
-        if (!e.target.closest('button')) zoom();
+      let dragged = false;
+      frame.addEventListener('click', (e) => {
+        if (!dragged && !e.target.closest('button')) zoom();
       });
       if (frame.classList.contains('single')) return;
       const track = $('.swipe-track', frame);
       let startX = 0;
+      let startTime = 0;
       let deltaX = 0;
       let dragging = false;
 
@@ -1360,35 +1423,34 @@
       });
 
       frame.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button')) return;
+        if (e.button !== 0 || !e.isPrimary || e.target.closest('button')) return;
         dragging = true;
+        dragged = false;
         startX = e.clientX;
+        startTime = e.timeStamp;
         deltaX = 0;
         track.style.transition = 'none';
         frame.setPointerCapture(e.pointerId);
       });
 
       frame.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
+        if (!dragging || !frame.hasPointerCapture(e.pointerId)) return;
         deltaX = e.clientX - startX;
-        const current = Number(frame.dataset.slide || 0);
-        const basePct = current * 50;
-        const offsetPx = Math.max(-frame.clientWidth * 0.45, Math.min(frame.clientWidth * 0.45, deltaX));
+        if (Math.abs(deltaX) > 5) dragged = true;
+        const basePct = Number(frame.dataset.slide) * 50;
+        const beyondEdge = basePct ? deltaX < 0 : deltaX > 0;
+        const offsetPx = beyondEdge ? 0 : Math.sign(deltaX) * Math.min(frame.clientWidth, Math.abs(deltaX));
         track.style.transform = `translateX(calc(-${basePct}% + ${offsetPx}px))`;
       });
 
-      const endDrag = () => {
+      const endDrag = (e) => {
         if (!dragging) return;
         dragging = false;
         track.style.transition = '';
-        const current = Number(frame.dataset.slide || 0);
-        if (deltaX < -42 && current === 0) {
-          setCardSlide(frame, 1);
-        } else if (deltaX > 42 && current === 1) {
-          setCardSlide(frame, 0);
-        } else {
-          setCardSlide(frame, current);
-        }
+        const current = Number(frame.dataset.slide);
+        const speed = Math.abs(deltaX) / Math.max(1, e.timeStamp - startTime);
+        const advance = Math.abs(deltaX) > frame.clientWidth * .2 || (Math.abs(deltaX) > 16 && speed > .45);
+        setCardSlide(frame, e.type === 'pointerup' && advance ? current - Math.sign(deltaX) : current);
       };
 
       frame.addEventListener('pointerup', endDrag);
@@ -1414,7 +1476,7 @@
 
         return `
           <article class="insp-card" data-insp-id="${escHtml(item.id)}">
-            <img src="${escHtml(item.image)}" alt="${lbl}穿搭灵感" loading="lazy" data-lightbox-src="${escHtml(item.image)}" />
+            <img src="${escHtml(item.image)}" alt="${lbl}穿搭灵感" loading="lazy" role="button" tabindex="0" data-lightbox-src="${escHtml(item.image)}" />
             <div class="insp-body">
               <div class="insp-top">
                 <span class="muted" style="font-size:11.5px;">${item.createdAt ? item.createdAt.slice(0, 10) : ''}</span>
@@ -1443,13 +1505,13 @@
     const m = currentModel();
     if (!m) return;
 
-    $('#studio-model-heading').textContent = `${lbl}模特卡与身材参数`;
+    $('#studio-model-heading').textContent = `${lbl}模特`;
+    const draft = $$('#model-metrics-form input').filter((field) => field.value !== field.defaultValue);
 
     const hasPersonalBase = Boolean(m.personalCards?.front || m.personalCards?.face);
-    const activePreview =
-      m.mode === 'personal' && m.personalCards?.front
-        ? m.personalCards.front
-        : m.defaultModelImage;
+    const activePreview = m.mode === 'personal'
+      ? m.personalCards?.front || m.personalCards?.face || m.defaultModelImage
+      : m.defaultModelImage;
 
     const slotsHtml = MODEL_SLOTS.map((slot) => {
       const imgUrl = m.personalCards?.[slot.key];
@@ -1459,18 +1521,14 @@
             ${
               imgUrl
                 ? `<img src="${escHtml(imgUrl)}" alt="${lbl} ${slot.label}" />`
-                : `<span class="slot-plus">+</span><strong style="font-size:13px;">${slot.label}</strong><span class="muted" style="font-size:11.5px;margin-top:4px;">${slot.hint}</span>`
+                : `<span class="slot-plus" aria-hidden="true">+</span><strong>${slot.label}</strong><span class="muted">${slot.hint}</span>`
             }
-            <input type="file" accept="image/*" hidden data-card-upload="${personKey}:${slot.key}" />
+            <input type="file" accept="image/*" class="visually-hidden" aria-label="上传${slot.label}" data-card-upload="${personKey}:${slot.key}" />
           </label>
-          <div class="slot-label-row">
+          ${imgUrl ? `<div class="slot-label-row">
             <span>${slot.label}</span>
-            ${
-              imgUrl
-                ? `<button class="slot-del-btn" data-card-delete="${personKey}:${slot.key}" type="button">移除</button>`
-                : `<span class="muted" style="font-size:11.5px;">未上传</span>`
-            }
-          </div>
+            <button class="slot-del-btn" data-card-delete="${personKey}:${slot.key}" type="button">移除</button>
+          </div>` : ''}
         </div>
       `;
     }).join('');
@@ -1478,12 +1536,12 @@
     $('#model-editor').innerHTML = `
       <div class="model-preview-col">
         <div class="model-portrait-frame">
-          <img src="${escHtml(activePreview)}" alt="${lbl}模特" data-lightbox-src="${escHtml(activePreview)}" style="cursor:zoom-in;" />
+          <img src="${escHtml(activePreview)}" alt="${lbl}模特" role="button" tabindex="0" data-lightbox-src="${escHtml(activePreview)}" style="cursor:zoom-in;" />
         </div>
 
         <div class="mode-segment" style="width:100%;">
           <button class="seg-btn ${m.mode === 'default' ? 'active' : ''}" style="flex:1;" data-model-mode="${personKey}:default" type="button">默认形象</button>
-          <button class="seg-btn ${m.mode === 'personal' ? 'active' : ''}" style="flex:1;" data-model-mode="${personKey}:personal" ${hasPersonalBase ? '' : 'title="上传正面全身和脸部特写后即可启用"'} type="button">本人模特卡</button>
+          <button class="seg-btn ${m.mode === 'personal' ? 'active' : ''}" style="flex:1;" data-model-mode="${personKey}:personal" ${hasPersonalBase ? '' : 'title="上传正面全身照或脸部特写后即可启用"'} type="button">本人模特卡</button>
         </div>
       </div>
 
@@ -1500,21 +1558,24 @@
             </label>
           </div>
           <label class="field">
-            <span>身形比例与气装备注</span>
+            <span>身形比例与风格备注</span>
             <input type="text" name="bodyNotes" value="${escHtml(m.bodyNotes || '')}" placeholder="如：高挑纤细、肩线平直、日常偏简约质感" />
           </label>
           <div class="form-row-end">
-            <button class="btn btn-primary" type="submit">保存${lbl}身材参数</button>
+            <button class="btn btn-primary" type="submit">保存身材参数</button>
           </div>
         </form>
 
         <div class="consistency-callout">
-          <strong>${lbl}本人模特卡</strong>：${escHtml(state.studio.consistencyPrompt || '')}
+          <strong>本人模特卡</strong>
+          <span>${hasPersonalBase ? '点击照片可替换，补充不同角度可帮助还原身形。' : '上传正面全身照或脸部特写后即可切换。'}</span>
         </div>
 
         <div class="model-card-slots">${slotsHtml}</div>
       </div>
     `;
+
+    for (const field of draft) $('#model-metrics-form').elements[field.name].value = field.value;
 
     const bgItems = m.background?.items || [];
     const activeBgId = m.background?.activeId;
@@ -1524,7 +1585,7 @@
         return `
           <article class="bg-card ${isActive ? 'active' : ''}">
             <div class="bg-thumb">
-              <img src="${escHtml(bg.image)}" alt="${escHtml(bg.name)}" data-lightbox-src="${escHtml(bg.image)}" style="cursor:zoom-in;" />
+              <img src="${escHtml(bg.image)}" alt="${escHtml(bg.name)}" role="button" tabindex="0" data-lightbox-src="${escHtml(bg.image)}" style="cursor:zoom-in;" />
               ${isActive ? `<span class="bg-active-tag">当前启用</span>` : ''}
             </div>
             <div class="bg-footer">
@@ -1712,16 +1773,19 @@
 
   async function startCamera() {
     const fallback = $('#camera-fallback');
+    const loading = $('#camera-loading');
     const video = $('#camera-video');
     fallback.classList.add('hidden');
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      loading?.classList.add('hidden');
       fallback.classList.remove('hidden');
       $('#camera-fallback-msg').textContent = '浏览器不支持摄像头，请改用本地照片。';
       return;
     }
 
     stopCamera();
+    loading?.classList.remove('hidden');
     const request = state.cameraRequest;
     try {
       const devices = await navigator.mediaDevices.enumerateDevices().catch(() => []);
@@ -1741,9 +1805,11 @@
       video.srcObject = stream;
       video.classList.toggle('mirrored', state.cameraMirrored);
       await video.play();
+      loading?.classList.add('hidden');
     } catch (err) {
       if (request !== state.cameraRequest) return;
       stopCamera();
+      loading?.classList.add('hidden');
       fallback.classList.remove('hidden');
       $('#camera-fallback-msg').textContent =
         err.name === 'NotAllowedError'
@@ -1754,6 +1820,7 @@
 
   function stopCamera() {
     state.cameraRequest += 1;
+    $('#camera-loading')?.classList.add('hidden');
     if (state.cameraStream) {
       state.cameraStream.getTracks().forEach((t) => t.stop());
       state.cameraStream = null;
@@ -2059,7 +2126,7 @@
     if (failed === 0) {
       setCaptureMode('files');
       resetFilters();
-      state.wardrobeSort = $('#wardrobe-sort').value = 'newest';
+      state.wardrobeSort = 'newest';
       renderWardrobe();
       window.scrollTo(0, 0);
       showToast(`已保存至${spaceLabel()}衣柜`);
@@ -2080,7 +2147,7 @@
       return `
         <button type="button" class="picker-chip" data-pick-item="${escHtml(item.id)}" data-pick-label="${escHtml(item.name)}"
           title="${escHtml(item.name)}" aria-pressed="false">
-          ${src ? `<img src="${escHtml(src)}" alt="" loading="lazy" />` : icon('photo')}
+          ${src ? `<img class="${item.flatlayImage ? 'is-flatlay' : ''}" src="${escHtml(src)}" alt="" loading="lazy" />` : icon('photo')}
           <span>${escHtml(item.name)}</span>
           ${icon('check')}
         </button>`;
@@ -2137,6 +2204,15 @@
     return !pending || askBefore('切换衣橱空间？', '当前空间仍有未保存的修改，切换后会丢失这些内容。', '放弃并切换');
   }
 
+  function isOutfitFormDirty() {
+    if (!$('#outfit-modal').open) return false;
+    const hasText = ['#outfit-title', '#outfit-temp', '#outfit-missing', '#outfit-notes']
+      .some((sel) => Boolean($(sel)?.value.trim()));
+    const hasFile = Boolean($('#outfit-linen-file')?.files?.length || $('#outfit-tryon-file')?.files?.length);
+    const hasPicked = $$('#outfit-wardrobe-picker .picker-chip.selected').length > 0;
+    return hasText || hasFile || hasPicked;
+  }
+
   async function requestClose(dialog) {
     if (dialog.id === 'capture-modal') return closeCaptureModal();
     if (dialog.id === 'confirm-modal') {
@@ -2146,7 +2222,7 @@
     }
     if (dialog.id === 'outfit-modal') {
       if ($('#create-outfit-form [type=submit]').disabled) return;
-      if (state.outfitDirty && !await askBefore('放弃这套穿搭？', '已选的图片和关联单品尚未保存。', '放弃记录')) return;
+      if (isOutfitFormDirty() && !await askBefore('放弃这套穿搭？', '已选的图片和关联单品尚未保存。', '放弃记录')) return;
     }
     dialog.close();
   }
@@ -2206,16 +2282,23 @@
       });
     });
 
+    function showFilteredWardrobe() {
+      renderWardrobe();
+      if (!window.scrollY) return;
+      const gap = $('#wardrobe-grid').getBoundingClientRect().top - $('.wardrobe-toolbar').getBoundingClientRect().bottom;
+      if (gap < -1) window.scrollBy(0, gap);
+    }
+
     $('#wardrobe-category-tabs').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-cat]');
       if (!btn) return;
       state.wardrobeCategory = btn.dataset.cat;
-      renderWardrobe();
+      showFilteredWardrobe();
     });
 
     $('#wardrobe-search').addEventListener('input', (e) => {
       state.wardrobeSearch = e.target.value;
-      renderWardrobe();
+      showFilteredWardrobe();
     });
 
     const tempInput = $('#wardrobe-temp-input');
@@ -2228,7 +2311,7 @@
     function applyTemperature(value) {
       if (value === state.wardrobeTempC) return;
       state.wardrobeTempC = value;
-      renderWardrobe();
+      showFilteredWardrobe();
     }
     function slideTemperature() {
       tempInput.value = range.value;
@@ -2263,21 +2346,21 @@
       const key = btn.dataset.filter;
       if (btn.value && state.filters[key] !== btn.value) state.filters[key] = btn.value;
       else delete state.filters[key];
-      renderWardrobe();
+      showFilteredWardrobe();
     });
     $('#btn-clear-more').addEventListener('click', () => {
       state.filters = {};
-      renderWardrobe();
+      showFilteredWardrobe();
     });
     $('#btn-clear-filters').addEventListener('click', () => {
       resetFilters();
-      renderWardrobe();
+      showFilteredWardrobe();
     });
     $('#active-filters').addEventListener('click', (e) => {
       const key = e.target.closest('[data-clear-filter]')?.dataset.clearFilter;
       if (!key) return;
       delete state.filters[key];
-      renderWardrobe();
+      showFilteredWardrobe();
     });
 
     $('#btn-copy-outfit-prompt')?.addEventListener('click', async () => {
@@ -2292,9 +2375,11 @@
       }
     });
 
-    $('#wardrobe-sort')?.addEventListener('change', (e) => {
-      state.wardrobeSort = e.target.value;
-      renderWardrobe();
+    $('.sort-menu')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sort]');
+      if (!btn) return;
+      state.wardrobeSort = btn.dataset.sort;
+      showFilteredWardrobe();
     });
 
     $('#wardrobe-density-toggle')?.addEventListener('click', (e) => {
@@ -2303,6 +2388,7 @@
       state.wardrobeDensity = btn.dataset.density;
       localStorage.setItem('wardrobe_density', state.wardrobeDensity);
       renderWardrobe();
+      $('.density-btn:not(.active)').focus({ preventScroll: true });
     });
 
     $('#btn-open-capture').addEventListener('click', () => openCaptureModal('camera'));
@@ -2344,7 +2430,9 @@
       openConfirmWorkbench(ids, 0);
     });
 
-    $('#wardrobe-grid').addEventListener('load', (e) => matchPhotoBackdrop(e.target), true);
+    for (const gallery of [$('#wardrobe-grid'), $('#outfit-wardrobe-picker')]) {
+      gallery.addEventListener('load', (e) => matchPhotoBackdrop(e.target), true);
+    }
     $('#wardrobe-grid').addEventListener('error', (e) => {
       const img = e.target;
       const card = img.closest('[data-garment-id]');
@@ -2372,9 +2460,9 @@
         setActive(flipBtn, original);
         flipBtn.textContent = original ? '看商品图' : '看实拍';
         stage.classList.toggle('is-flatlay', !original);
-        stage.style.backgroundColor = '';
         if (img && item) {
-          img.style.mixBlendMode = '';
+          img.style.filter = '';
+          img.classList.remove('studio-tone');
           img.src = original ? item.originalImage : item.flatlayImage;
         }
         return;
@@ -2410,7 +2498,7 @@
         if (actionBtn.dataset.action === 'retry') loadBootstrap();
         if (actionBtn.dataset.action === 'reset-filters') {
           resetFilters();
-          renderWardrobe();
+          showFilteredWardrobe();
         }
         return;
       }
@@ -2446,6 +2534,10 @@
 
     $('#confirm-body').addEventListener('input', (e) => {
       if (e.target.closest('#confirm-spec-form')) {
+        if (e.target.name === 'colorPrimary') {
+          const dot = e.target.closest('.color-input-wrap')?.querySelector('.color-swatch-dot');
+          if (dot) dot.style.background = resolveColorHexFromName(e.target.value);
+        }
         markConfirmDirty(true);
       }
     });
@@ -2522,7 +2614,6 @@
           });
           const idx = state.wardrobe.findIndex((i) => i.id === item.id);
           if (idx !== -1) state.wardrobe[idx] = item;
-          state.confirmImageView = 'flatlay';
           renderAll();
           refreshConfirmVisualColOnly(item);
           showToast('已拉取并保存官方白底商品图');
@@ -2539,14 +2630,14 @@
         const hidden = $('#confirm-spec-form input[name="thickness"]');
         if (hidden) hidden.value = val;
         $$('#confirm-spec-form [data-pick-thickness]').forEach((b) =>
-          b.classList.toggle('active', b === pickThickness)
+          setActive(b, b === pickThickness)
         );
         markConfirmDirty(true);
         return;
       }
       const toggleSeason = e.target.closest('[data-toggle-season]');
       if (toggleSeason) {
-        toggleSeason.classList.toggle('active');
+        setActive(toggleSeason, !toggleSeason.classList.contains('active'));
         const activeSeasons = $$('#confirm-spec-form [data-toggle-season].active').map(
           (b) => b.dataset.toggleSeason
         );
@@ -2569,7 +2660,6 @@
           });
           const idx = state.wardrobe.findIndex((i) => i.id === item.id);
           if (idx !== -1) state.wardrobe[idx] = item;
-          state.confirmImageView = 'flatlay';
           renderAll();
           refreshConfirmVisualColOnly(item);
           showToast(`已通过 ${model || 'Seedream'} 生成无水印纯白底平铺图`);
@@ -2580,18 +2670,22 @@
         }
         return;
       }
-      if (e.target.id === 'btn-workbench-wear') {
+      const wearBtn = e.target.closest('#btn-workbench-wear');
+      if (wearBtn) {
         const id = state.confirmQueueIds[state.confirmIndex];
+        wearBtn.disabled = true;
         try {
           const { item } = await api(`/api/wardrobe/${id}/wear`, { method: 'POST' });
           const idx = state.wardrobe.findIndex((i) => i.id === item.id);
           if (idx !== -1) state.wardrobe[idx] = item;
           const cnt = $('#workbench-wear-count');
-          if (cnt) cnt.textContent = String(item.wearCount || 0);
+          if (cnt && id === state.confirmQueueIds[state.confirmIndex]) cnt.textContent = String(item.wearCount || 0);
           renderAll();
           showToast('已记录今日穿着 +1');
         } catch (err) {
           showToast(err.message, 'error');
+        } finally {
+          wearBtn.disabled = false;
         }
       }
     });
@@ -2608,7 +2702,6 @@
           });
           const idx = state.wardrobe.findIndex((i) => i.id === item.id);
           if (idx !== -1) state.wardrobe[idx] = item;
-          state.confirmImageView = 'flatlay';
           renderAll();
           refreshConfirmVisualColOnly(item);
           showToast('已替换标准白底商品图');
@@ -3060,8 +3153,9 @@
           })
         });
         state.studio = studio;
+        e.target.reset();
         renderAll();
-        showToast('身高体重参数已保存');
+        showToast('身材参数已保存');
       } catch (err) {
         showToast(err.message, 'error');
       }
@@ -3322,6 +3416,11 @@
       const inField = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
 
       if (e.isComposing || $('#decision-modal').open || $('#lightbox-modal').open) return;
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('img[data-lightbox-src]')) {
+        e.preventDefault();
+        e.target.click();
+        return;
+      }
       if (e.key === 'Escape') {
         const menu = $('.menu[open]');
         if (menu && !$('dialog[open]')) {
@@ -3400,7 +3499,7 @@
 
   window.addEventListener('beforeunload', (e) => {
     const queued = Object.values(state.stagedBySpace).some((items) => items.some((i) => i.status !== 'done'));
-    if (queued || state.readingFiles || state.outfitDirty || ($('#confirm-modal').open && state.confirmDirty)) {
+    if (queued || state.readingFiles || isOutfitFormDirty() || ($('#confirm-modal').open && state.confirmDirty)) {
       e.preventDefault();
       e.returnValue = true;
     }

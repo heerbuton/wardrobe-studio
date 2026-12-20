@@ -147,17 +147,18 @@ function buildLlmSummary(item) {
   if (matDesc) parts.push(`材质厚度:${matDesc}`);
 
   const tempBits = [];
+  const isFootwear = item.category === '鞋子';
   if (fw.tempRangeC && fw.tempRangeC.min !== null && fw.tempRangeC.max !== null) {
-    tempBits.push(`单穿${fw.tempRangeC.min}-${fw.tempRangeC.max}°C`);
+    tempBits.push(`${isFootwear ? '适穿温度' : '单穿'}${fw.tempRangeC.min}-${fw.tempRangeC.max}°C`);
   }
   if (fw.layeredTempRangeC && fw.layeredTempRangeC.min !== null && fw.layeredTempRangeC.max !== null) {
-    tempBits.push(`叠穿${fw.layeredTempRangeC.min}-${fw.layeredTempRangeC.max}°C`);
+    tempBits.push(`${isFootwear ? '跨季温区' : '叠穿'}${fw.layeredTempRangeC.min}-${fw.layeredTempRangeC.max}°C`);
   }
   const weatherFlags = [fw.windproof ? '防风' : '', fw.waterResistant ? '防泼水' : ''].filter(Boolean).join('/');
   if (weatherFlags) tempBits.push(weatherFlags);
   if (tempBits.length) parts.push(`温区:${tempBits.join('，')}`);
 
-  if (st.pairingNotes) parts.push(`搭配:${st.pairingNotes}`);
+  if (st.pairingNotes) parts.push(`搭配:${String(st.pairingNotes).trim().replace(/[。．.]+$/, '')}`);
   return parts.join('；') + '。';
 }
 
